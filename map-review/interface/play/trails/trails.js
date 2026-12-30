@@ -43,6 +43,7 @@ function open(q,l=visits[q]){
  $all('nav a').forEach((a,i)=>i===j?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('h1').textContent=titles[j];
  document.title=names[j]+' · '+titles[j]+' | 농장 밖으로';
+ if($('#back'))$('#back').href='./#'+modes[j];
  scene.setAttribute('aria-label',titles[j]+' · '+jobs[j][l][0]);
  choose('#jobs',jobs[j],l,i=>open(j,i));
  build();render()

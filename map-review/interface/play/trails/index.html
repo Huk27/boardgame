@@ -7,45 +7,35 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10211f">
 <link rel="icon" href="data:,">
-<title>농장 밖으로 · 장비와 솜씨</title>
-<link rel="stylesheet" href="../garden.css">
-<link rel="stylesheet" href="trails.css">
+<title>농장의 하루 · 실제 게임 화면</title>
+<link rel="stylesheet" href="guide.css">
 </head>
 <body>
-<header><div class="wrap">
+<header><div>
  <a href="../">‹ 농장의 하루</a>
- <nav aria-label="모험 장소"><a href="#fish">낚시</a><a href="#mine">채광</a><a href="#fight">전투</a></nav>
- <button id="journal" aria-haspopup="dialog">모험 수첩</button>
+ <strong>실제 게임 화면</strong>
+ <a href="../../">화면 비교 ↗</a>
 </div></header>
-<main class="wrap">
- <div class="headline"><h1></h1><div id="jobs" class="buttons" role="group" aria-label="도전 선택"></div></div>
- <div class="columns">
-  <section aria-label="플레이">
-   <div id="stats"></div>
-   <div class="frame"><div id="surface">
-    <canvas id="scene" width="252" height="180" aria-label="모험 장소"></canvas>
-    <div id="points" role="group" aria-label="행동할 칸 선택"></div>
-    <div id="result" hidden><strong></strong><p></p><div><button id="retry">다시 도전</button><button id="next"></button></div></div>
-   </div></div>
-   <div class="cue"><strong id="signal"></strong><span id="detail"></span></div>
-   <div id="time"><i></i></div>
-   <div id="actions"></div>
-   <div class="row tools"><button id="undo">↶ 한 수 무르기</button><button id="reset">처음부터</button><button id="guide" aria-haspopup="dialog">조작법 보기</button></div>
-   <p id="log" role="status"></p>
-  </section>
-  <aside>
-   <div class="goal"><div><strong id="goal"></strong><span id="best"></span></div><p id="bonus"></p></div>
-   <div class="row"><h2>장비</h2><span id="attribute"></span></div>
-   <div id="gear" class="buttons" role="group" aria-label="장비"></div>
-   <div class="row"><h2>솜씨</h2><button id="bare">특기 끄기</button></div>
-   <div id="skill" class="buttons" role="group" aria-label="솜씨"></div>
-   <div id="combo"><strong></strong><p></p><p></p></div>
-   <div id="tip"></div>
-  </aside>
- </div>
- <div class="foot"><p>웹 체험판입니다. 기록은 이 탭에만 남고 게임 저장 파일에 영향을 주지 않아요.</p><a href="../#combo">수확 연습장 →</a></div>
+<main>
+ <nav aria-label="행동 선택"></nav>
+ <div class="head"><h1></h1><span>고닷 실험 버전</span></div>
+ <figure>
+  <div id="frame"><button id="screen" aria-label="게임 화면 크게 보기"><img id="scene" width="1280" height="720" alt=""><span>크게 보기 ⤢</span></button>
+   <div id="heat" hidden><i></i></div>
+   <button id="pot" aria-label="불 조절" hidden></button>
+  </div>
+  <figcaption>
+   <div class="copy" aria-live="polite"><div class="sub"><span id="num"></span><strong id="what"></strong></div><p id="how"></p></div>
+   <div class="controls">
+    <button id="prev" aria-label="이전 장면">‹</button>
+    <button id="next"></button>
+   </div>
+  </figcaption>
+ </figure>
+ <div id="strip" role="group" aria-label="장면 선택"></div>
+ <div id="more"><p id="tip"></p><a id="practice"></a></div>
 </main>
-<dialog><div class="row"><h2></h2><button id="close">닫기 ×</button></div><div id="paper"></div></dialog>
-<script type="module" src="trails.js"></script>
+<dialog aria-label="실제 게임 화면 원본"><button id="close">닫기 ×</button><img alt=""><p></p></dialog>
+<script type="module" src="guide.js"></script>
 </body>
 </html>
