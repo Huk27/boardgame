@@ -1,7 +1,7 @@
 const rooms=[
- ['court','첫 번째 전장','뿔벌레를 튕겨 <br>봉인을 깨세요','적이 다가오면 그쪽으로 돌진하세요. 튕겨 나간 뿔벌레가 다른 벌레에 부딪히면 충격이 이어져 분홍 봉인을 깹니다.'],
+ ['court','첫 번째 전장','뿔벌레를 튕겨 <br>봉인을 깨세요','뿔벌레 쪽으로 움직이며 돌진하세요. 날아간 벌레가 다른 벌레에 부딪히면 충격이 이어져 분홍 봉인을 깹니다.'],
  ['river','두 번째 전장','날아오는 탄을 <br>되돌려 주세요','나방의 탄을 향해 돌진하면 가까운 봉인으로 되돌아갑니다. 왼쪽 봉인을 깨면 다리가 열려요. 물길을 바로 뛰어넘어도 돼요.'],
- ['dragon','보스 전장','이무기가 벽에 <br>부딪히는 순간','돌진을 옆으로 피하고 지친 머리를 들이받으세요. 전투 도중 이무기가 잠수하면 바닥이 갈라져요. 붉은 원에서 벗어난 뒤 다시 돌진하세요.'],
+ ['dragon','보스 전장','이무기가 벽에 <br>부딪히는 순간','이무기가 잠수하면 붉은 원에서 빠져나오세요. 마지막 비늘은 탄을 튕겨도 깨지지 않아요. 이무기가 지쳤을 때 머리로 돌진하세요.'],
  ['night','60초 기록 도전','한 번에 몇 개까지 <br>깨뜨릴 수 있을까요?','60초 동안 봉인을 최대한 많이 깨세요. 세 개를 깨면 위치가 바뀌고, 다음 무리가 합류해요. 네 번 연쇄하면 생명 하나를 회복합니다.']
 ];
 const $=s=>document.querySelector(s);
@@ -43,8 +43,8 @@ function select(){
  $('.where').textContent=where;
  $('h1').innerHTML=title;
  $('#how').textContent=how;
- movie.poster='garden/open'+current+'.png';
- movie.src='garden/garden'+current+'.mp4';
+ movie.poster='garden/open'+current+'.png?v=2';
+ movie.src='garden/garden'+current+'.mp4?v=2';
  movie.setAttribute('aria-label',where+' 실제 플레이 녹화');
  video()
 }
@@ -62,7 +62,7 @@ play.onclick=()=>{
  $('#kind').textContent='직접 플레이';
  game=document.createElement('iframe');
  game.title='반월정원 직접 플레이';game.allow='fullscreen';
- game.src='garden/play.html?arena='+current;
+ game.src='garden/play.html?arena='+current+'&v=2';
  $('.display').append(game);
  game.focus();
  if(!expanded()&&matchMedia('(max-height:540px) and (orientation:landscape)').matches)bigger();

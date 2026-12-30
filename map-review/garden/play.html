@@ -30,7 +30,7 @@ const args=['--audio-driver','Dummy','--',String(stage)];
 if(matchMedia('(pointer:coarse)').matches)args.push('touch');
 try{
  if(!window.DecompressionStream||!window.WebAssembly||!window.WebGL2RenderingContext)throw Error('unsupported');
- const engine=new Engine({canvas,canvasResizePolicy:0,executable:'garden',args,persistentPaths:[],fileSizes:{'garden.wasm':10020000,'garden.pck':83000},onProgress(now,all){
+ const engine=new Engine({canvas,canvasResizePolicy:0,executable:'garden',mainPack:'garden-v2.pck',args,persistentPaths:[],fileSizes:{'garden.wasm':10020000,'garden-v2.pck':84000},onProgress(now,all){
    if(all>0){bar.max=all;bar.value=now;if(now>=all)note.textContent='전장 준비 중…'}
  },onPrint(line){if(line.includes('GARDEN READY'))ready();console.log(line)}});
  engine.startGame().then(()=>{if(!document.body.dataset.ready)ready()}).catch(fail);
