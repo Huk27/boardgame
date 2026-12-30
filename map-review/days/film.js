@@ -1,5 +1,7 @@
 "use strict";
 const clips=[
+["농장과 공방","keepfish","회 한 접시, 금별 잉어는 남겨요","평범한 잉어 한 마리만 골라 회를 떠요. 한 번 더 눌러도 금별 잉어와 보라별 선피쉬는 가방에 남습니다.","회 선택 · 생선 고르기 · 일반 잉어 · 만들기",[[0,"물고기 세 마리"],[1.43,"생선 고르기"],[2.5,"일반 잉어만 사용"],[3.22,"회 한 접시 완성"],[4.37,"더 눌러도 멈춰요"],[4.92,"남겨 둔 두 마리"],[6.42,"가방에서 확인"]],8.4],
+["농장과 공방","breakfastpick","큰 우유로 만든 오믈렛 두 접시","알과 우유를 따로 골라요. 가방과 냉장고에 있던 일반 달걀과 큰 우유로 두 접시를 만들고 금별 재료는 아껴 둡니다.","오믈렛 선택 · 알과 우유 고르기 · 불 올리기 · 노란 띠에서 Shift를 누른 채 꺼내기 클릭",[[0,"오믈렛 고르기"],[1.43,"일반 달걀 두 개"],[3.22,"우유 고르기"],[4.28,"큰 우유 두 개"],[4.85,"불 올리기"],[5.28,"Shift로 두 접시 꺼내기"],[6.75,"금별 재료는 가방에"]],8.77],
 ["주점과 이웃","guestmeal","우고네에서 배운 팬케이크","해가 지고 우고의 부엌에 팬케이크가 떠올랐어요. 저녁 한 끼를 얻어먹고 솜씨에서 식탁 일기를 열면 그날 배운 요리와 날짜가 남아 있어요.","저녁 6시부터 9시 사이 · 요리하는 이웃에게 X · 솜씨에서 식탁 일기 클릭",[[0,"봄 2일 저녁"],[0.88,"우고에게 말 걸기"],[2.25,"식탁에 앉아 한 끼"],[4.5,"솜씨 펼치기"],[5.3,"식탁 일기 첫 장"]],8.53],
 ["농장과 공방","homeplate","우리 집에서 구운 한 장","우고에게 배운 팬케이크를 집에서도 구워 봐요. 달걀과 밀가루가 한 접시로 바뀌면 같이 먹었던 이웃의 이름이 떠올라요.","부엌 앞에서 X · 팬케이크 선택 · 불 올리기 클릭 · 노란 구간에서 꺼내기",[[0,"달걀과 밀가루"],[0.83,"조리대 열기"],[2.3,"불 올리기"],[2.82,"한 장 꺼내기"],[4.28,"팬케이크를 들고"]],5.9],
 ["주점과 이웃","thankyou","이번엔 내가 구웠어요","우고가 알려 준 팬케이크를 들고 찾아왔어요. 한 접시를 나눠 먹으면 최대 기운이 5 늘어요. 이웃 한 명당 한 번이고, 선물로 줘도 나중에 다시 나눠 먹을 수 있어요.","음식을 들고 X · 한 접시 나눠 먹기 클릭 · 솜씨에서 식탁 일기 확인",[[0,"우고네로 돌아와서"],[0.83,"팬케이크를 들고 X"],[2.67,"한 접시 나눠 먹기"],[3.4,"우고의 대답"],[7.4,"다시 펼친 솜씨"],[8.18,"최대 기운 275"]],11.63],
@@ -94,7 +96,7 @@ const ids=order.map(c=>c[1]);
 const stills='outing family pasture dairy craft gather wood cook harvest fish mine fight'.split(' ');
 const time=t=>t<60?t.toFixed(1)+'초':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const link=(key,name)=>{const a=document.createElement('a');a.href='#'+key;a.textContent=name;return a};
-const latest=['guestmeal','homeplate','thankyou','takehome','pollen','twins','seedharvest','skills'];
+const latest=['keepfish','breakfastpick','guestmeal','homeplate','thankyou','takehome','pollen','twins','seedharvest'];
 let selected=-1,slow=false,queuing=false,resumeLoop=true;
 
 const inputBar=$('keys'), keycaps=[...inputBar.querySelectorAll('kbd')];
@@ -179,7 +181,7 @@ function loadClip(){
    const a=link(id,'');
    const img=new Image();img.src='days/'+id+'.jpg';img.alt='';img.width=1280;img.height=720;
    const text=document.createElement('b');text.textContent=caption;
-   const num=document.createElement('small');num.textContent=(id===key?'선택한 영상':'0'+(j+1))+'  ·  '+duration.toFixed(1)+'초';
+   const num=document.createElement('small');num.textContent=(id===key?'선택한 영상':String(j+1).padStart(2,'0'))+'  ·  '+duration.toFixed(1)+'초';
    text.append(num);a.append(img,text);
    if(id===key)a.setAttribute('aria-current','true');
    return a;
@@ -199,6 +201,8 @@ function loadClip(){
   '물가와 밭':'대나무 낚싯대를 들고 폭포 앞에서 시작했습니다. 입질까지 기다리는 시간에만 보너스가 붙습니다.'
  };
  const notes={
+  keepfish:'시험 농장의 조리대를 열고 가방에 등급이 다른 잉어 두 마리와 선피쉬 한 마리를 준비했어요. 종류와 품질은 요리별로 골라 둡니다. 조리대를 닫으면 선택이 풀려요.',
+  breakfastpick:'요리 5단계인 시험 농부가 조리대에서 시작해요. 일반 달걀은 가방과 냉장고에 한 개씩, 큰 우유는 냉장고에 두 개를 준비했어요. 고른 재료로 만들 수 있는 두 접시만 꺼냈어요.',
   guestmeal:'시험 농장은 봄 2일 저녁이에요. 우고와 이미 인사를 나눈 농부가 부엌 앞에 서 있어요. 팬케이크를 모르는 상태에서 X로 말을 걸고, 저녁을 먹은 뒤 솜씨에서 일기를 열었어요.',
   homeplate:'같은 농부에게 부엌이 있는 집과 달걀, 밀가루를 준비했어요. X로 조리대를 열고 팬케이크를 선택해 둔 뒤 불을 올리고 직접 꺼냈어요. 앞에서 배운 요리법을 그대로 썼어요.',
   thankyou:'주방에서 구운 팬케이크를 든 채 우고 앞에서 시작해요. 선택지에서 한 접시를 나눠 먹고, 답례와 기운이 기록된 식탁 일기를 열었어요.',
