@@ -1,5 +1,6 @@
 "use strict";
 const clips=[
+["주점과 이웃","captain","모자가 선장을 배신한 날","꽃잎 사이로 모자가 날아갔어요. 점선을 보고 미리 달려가 그림자 옆에서 뛰어올라 낚아챘어요. 다시 던져 주니 선장이 이등 항해사로 임명해 줬어요.","빈손으로 모자 아래에서 C · 잡은 뒤 주인 곁에서 C로 던지기 · 가까이서 X로 건네기",[[0,"바람 부는 광장"],[0.5,"날아간 모자"],[1.1,"그림자 따라잡기"],[1.47,"점프"],[1.68,"머리에 쏙"],[3.26,"주인에게 던지기"],[4.25,"선장의 한마디"]],7.03],
 ["물가와 밭","shoal","모래에 길을 내면 물고기가 돌아가요","썰물에 남은 두 웅덩이에서 물고기가 파닥여요. 바다까지 물길 하나를 낸 뒤, 중간에서 옆으로 갈라 두 번째 웅덩이까지 이었어요. 두 마리가 헤엄쳐 나가면 하루 한 번 앵무조개를 얻어요.","빈손으로 C를 누른 채 걷기 · 바다 쪽 화살표와 웅덩이 잇기",[[0,"모래밭의 두 마리"],[1.17,"발로 모래 파기"],[2.45,"마른 물길"],[2.92,"바닷물이 들어와요"],[4.2,"한 마리 먼저"],[5.88,"두 번째 물고기"],[7.5,"바다로 돌아간 두 마리"]],9.23],
 ["물가와 밭","lowboat","오늘은 몇 시에 섬길이 열릴까?","배에 오르기 전, 부두에서 물때를 확인해요. 오늘은 아침 7시부터 낮 12시까지 모래밭이 드러나요. 오늘의 썰물이 지나면 다음 날 물이 빠질 시간을 알려 줘요.","바닷가 부두 끝에서 X로 승선 · 항해 중 X로 여정 줄이기",[[0,"부두에서 물때 확인"],[1.4,"배 타기"],[4.52,"등대섬으로"],[5.75,"항해 줄이기"],[7.67,"섬에서도 물때 확인"]],10.23],
 ["마당과 모험","starcast","침대로 엮은 별빛 그물","물고기가 하늘을 헤엄치는 밤이에요. 침대로 크게 한 바퀴 돌고 별실을 놓았더니 다섯 마리가 따라와요. 아침에 만난 이웃도 그 꿈을 기억하고 있었어요.","C를 누른 채 방향키로 둘러싸기 · 놓아서 걷기 · Esc로 깨기",[[0,"구름 위 침대"],[1.3,"별실 걸기"],[3.55,"물고기 감싸기"],[4.3,"한 번에 다섯 마리"],[6.28,"침대 뒤로 줄줄이"],[7.7,"눈을 뜨면"],[9.42,"같은 꿈을 꾼 이웃"]],12.1],
@@ -57,9 +58,9 @@ const groups=[...new Set(clips.map(c=>c[0]))];
 const order=groups.flatMap(g=>clips.filter(c=>c[0]===g));
 const ids=order.map(c=>c[1]);
 const stills='outing family pasture dairy craft gather wood cook harvest fish mine fight'.split(' ');
-const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const time=t=>t<60?t.toFixed(1)+'초':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const link=(key,name)=>{const a=document.createElement('a');a.href='#'+key;a.textContent=name;return a};
-const latest=['shoal','lowboat','starcast','puppy','kitten','rapids'];
+const latest=['captain','shoal','lowboat','starcast','puppy','kitten','rapids'];
 let selected=-1,slow=false,queuing=false,resumeLoop=true;
 function playlist(on){
  if(on&&!queuing)resumeLoop=film.loop;
@@ -127,6 +128,8 @@ function loadClip(){
   '물가와 밭':'대나무 낚싯대를 들고 폭포 앞에서 시작했습니다. 입질까지 기다리는 시간에만 보너스가 붙습니다.'
  };
  const notes={
+  captain:'바람 부는 날 광장에 모자 주인을 준비했어요. 모자를 돌려줘서 친밀도 30, 그날 첫 대화로 20이 올랐어요. 보통의 친밀도 보정과 한도가 적용됩니다.',
+
   shoal:'썰물인 봄 6일에 모래밭에서 시작했습니다. 웅덩이와 바다로 통하는 자리는 사흘 주기로 바뀝니다. C를 놓고 움직이면 이미 낸 물길이 그대로 남아요.',
   lowboat:'바닷가 부두에서 시작했습니다. 배를 타고 가다가 X로 항해를 줄였어요. 섬에 도착한 뒤에도 오늘 모래밭이 드러나는 시간을 볼 수 있어요.',
 
