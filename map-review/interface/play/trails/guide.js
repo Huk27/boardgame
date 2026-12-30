@@ -1,19 +1,19 @@
 // Each panel is an unmodified frame from the game. Focus points keep the action in view on small screens.
 const pages={
- pasture:['축산','소와 풀밭에서 쉬어 가세요','한 마리당 하루 한 번이에요. 이미 별이 붙은 우유는 원래 등급을 유지해요.',[
+ pasture:['축산','소와 풀밭에서 쉬어 가세요','소 한 마리당 하루 한 번, 일반 우유에만 은별이 붙어요.',[
   [1,'문 열기','아침에 외양간의 큰 문을 열었더니 소들이 따라 나왔어요.','소와 걷기',45,38],
   [2,'풀밭으로 걷기','소들이 줄지어 따라와요. 맨 뒤의 소도 풀밭에 들어오게 조금 더 걸어요.','잠깐 멈추기',42,48],
-  [3,'풀밭에서 쉬기','풀밭에서 잠시 멈추면 소들이 쉬어요. ‘우유에 은별이 붙었어요’ 알림이 떴어요.','우유 짜기',29,44],
+  [3,'풀밭에서 쉬기','잠시 멈추니 소 세 마리가 풀을 뜯고 우유에 은별이 붙었어요.','우유 짜기',29,44],
   [4,'은별 우유','오늘 짤 우유가 일반 우유에서 은별 우유로 바뀌었어요. 이걸로 치즈를 만들어 볼까요?','치즈 만들기',55,96]
  ],'dairy'],
- dairy:['가공','붙여 놓으면 한 번에 꺼내요','혼자 할 때는 위아래나 양옆에 붙은 기계까지 한 번에 꺼내요. 가방이 꽉 차면 남은 건 기계에 보관돼요.',[
+ dairy:['가공','붙여 놓으면 한 번에 꺼내요','혼자 할 때만 위아래와 양옆까지 꺼내요. 가방이 꽉 차면 완성품은 기계에 남아요.',[
   [1,'기계 놓기','치즈 착제기 옆에 마요네즈 기계를 붙여 두고 은별 우유와 달걀을 준비했어요.','재료 넣기',58,50],
   [2,'완성 기다리기','우유와 달걀을 각 기계에 넣었어요. 둘 다 완성될 때까지 기다려요.','완성 확인하기',58,46],
   [3,'하나만 누르기','기계 위에 치즈와 마요네즈가 떴어요. 왼쪽 치즈만 꺼내 보세요.','치즈 꺼내기',57,40],
   [4,'둘 다 수거','옆 기계의 마요네즈도 같이 들어왔어요. 은별 우유로 만든 치즈에는 은별이 붙었어요.','기계 만들기',54,96]
  ],'craft'],
  craft:['제작','남은 나무로 뭘 만들까요?','목재를 10개 이상 쓰는 물건을 만들면 나무 길이나 울타리를 하나 더 받아요.',[
-  [1,'치즈 착제기 만들기','나무 길과 울타리 중 하나를 고르세요. 게임 화면 속 버튼을 바로 눌러도 돼요.','울타리',76,76],
+  [1,'치즈 착제기 만들기','남은 나무로 만들 물건을 골라 보세요. 그림 속 버튼도 누를 수 있어요.','울타리',76,76],
   [3,'울타리도 완성','치즈 착제기와 울타리 한 칸이 가방에 들어왔어요. 목재는 착제기에 필요한 45개만 썼어요.','농장에 놓기',80,74],
   [4,'울타리 잇기','외양간 앞 울타리에서 비어 있던 한 칸을 새 울타리로 이었어요.','소 보러 가기',50,57]
  ],'pasture'],
@@ -88,9 +88,16 @@ function takeOut(){
  }
 }
 let key,part=0,rows;
-const url=n=>'scenes/'+key+'-'+n+'.webp';
-for(const [k,[name]] of Object.entries(pages)){
- const link=document.createElement('a');link.textContent=name;link.href='#'+k;$('nav').append(link)
+const url=n=>'interface/play/trails/scenes/'+key+'-'+n+'.webp';
+const groups=[['pasture','dairy','craft'],['gather','wood','cook'],['harvest','fish','mine','fight']];
+function tabs(){
+ const nav=$('nav'),list=groups.find(g=>g.includes(key));
+ if(nav.dataset.list===list[0])return;
+ nav.dataset.list=list[0];nav.replaceChildren();
+ $('.brand span').textContent=list===groups[0]?'농장의 하루':'최신 화면으로';
+ for(const k of list){
+  const link=document.createElement('a');link.textContent=pages[k][0];link.href='#'+k;nav.append(link)
+ }
 }
 function show(i){
  extinguish();
@@ -110,34 +117,39 @@ function show(i){
  $('#num').textContent=(i+1)+' / '+rows.length;
  $('#next').textContent=next+(i===rows.length-1&&!pages[key][4]?' ↻':' →');
  $('#prev').disabled=i===0;
+ $('#practice').hidden=i!==rows.length-1||!['harvest','fish','mine','fight'].includes(key);
  [...$('#strip').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
 }
 function open(){
  if(dialog.open)dialog.close();
  const k=location.hash.slice(1);
+ if(/^(maps|basket|edges)-[0-9]+$/.test(k)){
+  location.replace('map.html#'+k);
+  return
+ }
  key=Object.hasOwn(pages,k)?k:'pasture';
  const [name,title,tip,list]=pages[key];rows=list;
+ window.scrollTo(0,0);
  $('main').classList.toggle('menu',['cook','craft','dairy','pasture'].includes(key));
- document.title=name+' · 실제 게임 화면';
+ document.title=name+' · 농장의 하루';
  $('h1').textContent=title;$('#tip').textContent=tip;
+ tabs();
  for(const a of document.querySelectorAll('nav a')){
   if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  }
  renderStrip();
- const more=$('#practice'),lab=['fish','mine','fight'].includes(key);
- const moreKey=({pasture:'craft',dairy:'pasture',craft:'dairy',gather:'wood',wood:'cook',cook:'gather'})[key];
- more.href=lab?'practice.html#'+key:key==='harvest'?'../#combo':'#'+moreKey;
- more.textContent=lab||key==='harvest'?'웹 연습장 열기 →':pages[moreKey][0]+' 장면 보기 →';
+ const more=$('#practice');
+ more.href=key==='harvest'?'interface/play/#combo':'interface/play/trails/practice.html#'+key;
+ more.textContent=name+' 연습하기 →';
  show(0)
 }
 function renderStrip(){
  const strip=$('#strip');strip.replaceChildren();
- rows.forEach(([n,what,,,x,y],j)=>{
-  const b=document.createElement('button'),thumb=document.createElement('span'),photo=document.createElement('img');
-  b.innerHTML='<span><small>0'+(j+1)+'</small>'+what+'</span>';b.onclick=()=>show(j);
-  thumb.className='zoom';photo.src=url(n);photo.alt='';
-  photo.style.objectPosition=x+'% '+y+'%';photo.style.transformOrigin=x+'% '+y+'%';
-  thumb.append(photo);b.prepend(thumb);strip.append(b)
+ rows.forEach(([n,what],j)=>{
+  const b=document.createElement('button');
+  b.innerHTML='<small>'+(j+1)+'</small><span>'+what+'</span>';
+  b.onclick=()=>show(j);
+  strip.append(b)
  });
 }
 function craft(path){
