@@ -49,3 +49,9 @@ article{padding:0 0 24px}
  .header nav{gap:8px}
  #zoom .group button{padding:0 5px}
 }
+
+@media(max-width:440px){
+ .header{align-items:flex-start;flex-direction:column;gap:9px;padding:13px 0}
+ .header nav{width:100%;justify-content:space-between;gap:4px}
+ .header nav a:first-child{display:block}
+}

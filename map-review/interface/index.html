@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101c1d">
+<title>화면 검토실</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#start">
+<svg width="37" height="32" viewBox="0 0 37 32" fill="none" shape-rendering="crispEdges" aria-hidden="true">
+<path d="M3 28V10H7V6H11V3H15V1H23V3H27V6H31V10H35V28Z" fill="#86c8af"/>
+<path d="M6 22V11H10V7H14V5H24V7H28V11H32V22Z" fill="#194958"/>
+<path d="M12 20V14H15V11H17V9H21V11H23V14H26V20Z" fill="#ffcf6e"/>
+<path d="M6 18H32V22H6Z" fill="#50a595"/><path d="M0 22H37V30H0Z" fill="#d58c48"/>
+<path d="M0 22H37V25H0Z" fill="#ffdc86"/><path d="M15 19H22V21H15Z" fill="#ffea9d"/>
+</svg>화면 검토실</a>
+<div class="related"><a href="../">봄 지도</a><a href="../interiors/">집 인테리어</a></div>
+<div class="right"><span class="state">적용 전 시안</span><span id="meta"></span><button id="collection-open" aria-haspopup="dialog">그림 모음</button></div>
+</div></header>
+<main>
+<aside><div class="above"><h2>화면 목록</h2><span class="total"></span></div><nav id="nav" aria-label="화면 선택"></nav></aside>
+<section>
+<div class="above"><div class="title"><h1 aria-live="polite"></h1><button class="menu" aria-label="화면 목록 열기">목록 ▾</button></div><div class="step">
+<span class="number"></span><button id="prev" aria-label="이전 화면">‹</button><button id="next" aria-label="다음 화면">›</button>
+</div></div>
+<div class="tools">
+<div class="tabs" role="group" aria-label="표시 방식">
+<button data-mode="old">기존</button><button data-mode="new">수정안</button><button data-mode="swipe">겹쳐 보기</button><button data-mode="pair">나란히</button>
+</div>
+<div class="right more"><div class="tabs render" role="group" aria-label="촬영 해상도"></div>
+<button id="expand"><svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M1 6V1H6M10 1H15V6M15 10V15H10M6 15H1V10"/></svg>확대</button></div>
+</div>
+<div id="stage">
+<div class="picture"><img id="old" alt=""><img id="new" alt=""><div class="line"><span>↔</span></div><input id="divider" aria-label="기존 화면과 수정안의 경계" type="range" min="0" max="100" value="50"></div>
+</div>
+<p class="explain"></p>
+<div class="details">
+<div class="above"><h2>부분 비교</h2><div class="regions" role="group" aria-label="비교할 부분"></div></div>
+<div class="pair"><button data-zoom="old"><span>기존</span><div class="crop"></div></button><button data-zoom="new"><span>수정안</span><div class="crop"></div></button></div>
+</div>
+<footer>테스트 농장에서 같은 조건으로 촬영했습니다. 움직이는 배경과 조명은 두 장 사이에 한 프레임 차이가 날 수 있습니다. 간판 모음은 별도로 만든 비교용 견본입니다.</footer>
+</section>
+</main>
+<dialog id="menu"><div class="above"><strong>화면 목록</strong><button class="close">닫기 ✕</button></div><nav aria-label="화면 선택"></nav></dialog>
+<dialog id="zoom"><div class="above"><strong></strong><button class="close">닫기 ✕</button></div>
+<div class="scroll"><img draggable="false" id="large" alt=""></div>
+<div class="tools"><div class="tabs" role="group" aria-label="확대할 그림"><button data-view="old">기존</button><button data-view="new">수정안</button></div><div class="tabs" role="group" aria-label="원본 픽셀 배율"><button data-k="1">1×</button><button data-k="2">2×</button><button data-k="3">3×</button><button data-k="4">4×</button></div></div>
+</dialog>
+<dialog id="collection" aria-labelledby="collection-title">
+<div class="above"><strong id="collection-title">그림 모음</strong><button class="close">닫기 ✕</button></div>
+<div class="tools"><select id="which-group" aria-label="그림 종류"></select><button id="background" aria-pressed="false">어두운 배경</button></div>
+<p>위는 원래 픽셀 크기입니다. 시계는 하늘과 땅을 겹쳐 쓰고 창틀은 크기에 맞춰 늘려 씁니다.</p>
+<div id="drawings" tabindex="0"></div>
+</dialog>
+<script src="sizes.js"></script>
+<script src="scenes.js"></script>
+<script src="viewer.js"></script>
+<script src="stamps.js"></script>
+<script src="collection.js"></script>
+</body></html>
