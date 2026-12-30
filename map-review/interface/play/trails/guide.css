@@ -142,3 +142,19 @@ h2{font-size:19px;color:var(--gold);letter-spacing:-.035em;margin:0 0 11px}
 #heat::before{bottom:113%}
 #heat::after{top:113%}
 #heat i{z-index:1}
+
+/* Two short answers beside the previous scene control. */
+.controls:has(#path:not([hidden])):has(#prev:not([hidden])) button:not(#prev){padding-inline:4px;font-size:16px}
+@media(max-width:700px){
+ nav a{white-space:nowrap;font-size:clamp(14px,4.1vw,17px)}
+ #strip span{font-size:clamp(12px,3.25vw,14px)}
+}
+
+#answers{position:absolute;display:grid;left:19%;width:62%;top:52.5%;height:38%}
+#answers[data-mode=outing],#answers[data-mode=family]{left:21.5%;width:57%}
+#answers button{border-radius:4px}
+#answers button:hover{background:#fffaab32;box-shadow:0 0 0 2px var(--gold)}
+@media(max-width:700px){
+ main.profile #screen{aspect-ratio:1.5}
+ main.profile #scene{position:absolute;width:214%;height:auto;right:-5%;top:-18%}
+}
