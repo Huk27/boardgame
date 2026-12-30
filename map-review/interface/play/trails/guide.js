@@ -1,5 +1,22 @@
 // Each panel is an unmodified frame from the game. Focus points keep the action in view on small screens.
 const pages={
+ pasture:['축산','소와 풀밭에서 쉬어 가세요','한 마리당 하루 한 번이에요. 이미 별이 붙은 우유는 원래 등급을 유지해요.',[
+  [1,'문 열기','아침에 외양간의 큰 문을 열었더니 소들이 따라 나왔어요.','소와 걷기',45,38],
+  [2,'풀밭으로 걷기','소들이 줄지어 따라와요. 맨 뒤의 소도 풀밭에 들어오게 조금 더 걸어요.','잠깐 멈추기',42,48],
+  [3,'풀밭에서 쉬기','풀밭에서 잠시 멈추면 소들이 쉬어요. ‘우유에 은별이 붙었어요’ 알림이 떴어요.','우유 짜기',29,44],
+  [4,'은별 우유','오늘 짤 우유가 일반 우유에서 은별 우유로 바뀌었어요. 이걸로 치즈를 만들어 볼까요?','치즈 만들기',55,96]
+ ],'dairy'],
+ dairy:['가공','붙여 놓으면 한 번에 꺼내요','혼자 할 때는 위아래나 양옆에 붙은 기계까지 한 번에 꺼내요. 가방이 꽉 차면 남은 건 기계에 보관돼요.',[
+  [1,'기계 놓기','치즈 착제기 옆에 마요네즈 기계를 붙여 두고 은별 우유와 달걀을 준비했어요.','재료 넣기',58,50],
+  [2,'완성 기다리기','우유와 달걀을 각 기계에 넣었어요. 둘 다 완성될 때까지 기다려요.','완성 확인하기',58,46],
+  [3,'하나만 누르기','기계 위에 치즈와 마요네즈가 떴어요. 왼쪽 치즈만 꺼내 보세요.','치즈 꺼내기',57,40],
+  [4,'둘 다 수거','옆 기계의 마요네즈도 같이 들어왔어요. 은별 우유로 만든 치즈에는 은별이 붙었어요.','기계 만들기',54,96]
+ ],'craft'],
+ craft:['제작','남은 나무로 뭘 만들까요?','목재를 10개 이상 쓰는 물건을 만들면 나무 길이나 울타리를 하나 더 받아요.',[
+  [1,'치즈 착제기 만들기','나무 길과 울타리 중 하나를 고르세요. 게임 화면 속 버튼을 바로 눌러도 돼요.','울타리',76,76],
+  [3,'울타리도 완성','치즈 착제기와 울타리 한 칸이 가방에 들어왔어요. 목재는 착제기에 필요한 45개만 썼어요.','농장에 놓기',80,74],
+  [4,'울타리 잇기','외양간 앞 울타리에서 비어 있던 한 칸을 새 울타리로 이었어요.','소 보러 가기',50,57]
+ ],'pasture'],
  gather:['채집','나비가 다음 꽃을 알려줘요','나비를 따라 한 번 더 주우면 다음 요리의 노란 구간이 넓어져요.',[
   [1,'들나물 줍기','발밑에 자란 들나물을 주워 보세요. 근처에 더 주울 게 있으면 다음 자리를 알려줘요.','나비 찾기',55,53],
   [2,'나비 따라가기','오른쪽 노란 꽃 위에 파란 나비가 앉았어요. 노란 화살표가 사라지기 전에 꽃을 주우세요.','꽃 줍기',70,41],
@@ -38,6 +55,10 @@ const pages={
   [3,'남은 자리 확인','테가 있던 자리만 비었어요. 남은 작물 쪽으로 몸을 돌려 다음 줄을 거두세요.','처음부터 보기',61,55]
  ]]
 };
+const pathRows=[pages.craft[3][0],
+ [5,'나무 길도 완성','치즈 착제기와 나무 길 한 칸이 가방에 들어왔어요. 목재는 착제기에 필요한 45개만 썼어요.','농장에 놓기',71,74],
+ [6,'나무 길 잇기','외양간 앞에 놓인 나무 길에서 비어 있던 한 칸을 채웠어요.','소 보러 가기',50,57]
+];
 const $=q=>document.querySelector(q);
 const dialog=$('dialog');
 // Optional timing practice. The still frames and enlarged view always show the engine capture.
@@ -73,6 +94,12 @@ for(const [k,[name]] of Object.entries(pages)){
 }
 function show(i){
  extinguish();
+ $('main').classList.toggle('making',key==='craft'&&i<2);
+ const choice=key==='craft'&&i===0;
+ $('#path').hidden=!choice;
+ $('#parts').hidden=!choice;
+ $('#prev').hidden=choice;
+ $('#next').classList.toggle('choice',choice);
  $('#pot').hidden=key!=='cook'||i===2;
  $('#pot').setAttribute('aria-label',i===0?'불 올리기':'꺼내기');
  part=i;const [photo,label,caption,next,x,y]=rows[i];
@@ -88,14 +115,22 @@ function show(i){
 function open(){
  if(dialog.open)dialog.close();
  const k=location.hash.slice(1);
- key=Object.hasOwn(pages,k)?k:'gather';
+ key=Object.hasOwn(pages,k)?k:'pasture';
  const [name,title,tip,list]=pages[key];rows=list;
- $('main').classList.toggle('cook',key==='cook');
+ $('main').classList.toggle('menu',['cook','craft','dairy','pasture'].includes(key));
  document.title=name+' · 실제 게임 화면';
  $('h1').textContent=title;$('#tip').textContent=tip;
  for(const a of document.querySelectorAll('nav a')){
   if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  }
+ renderStrip();
+ const more=$('#practice'),lab=['fish','mine','fight'].includes(key);
+ const moreKey=({pasture:'craft',dairy:'pasture',craft:'dairy',gather:'wood',wood:'cook',cook:'gather'})[key];
+ more.href=lab?'practice.html#'+key:key==='harvest'?'../#combo':'#'+moreKey;
+ more.textContent=lab||key==='harvest'?'웹 연습장 열기 →':pages[moreKey][0]+' 장면 보기 →';
+ show(0)
+}
+function renderStrip(){
  const strip=$('#strip');strip.replaceChildren();
  rows.forEach(([n,what,,,x,y],j)=>{
   const b=document.createElement('button'),thumb=document.createElement('span'),photo=document.createElement('img');
@@ -104,11 +139,13 @@ function open(){
   photo.style.objectPosition=x+'% '+y+'%';photo.style.transformOrigin=x+'% '+y+'%';
   thumb.append(photo);b.prepend(thumb);strip.append(b)
  });
- const more=$('#practice'),lab=['fish','mine','fight'].includes(key);
- more.href=lab?'practice.html#'+key:key==='harvest'?'../#combo':'#'+({gather:'wood',wood:'cook',cook:'gather'}[key]);
- more.textContent=lab||key==='harvest'?'웹 연습장 열기 →':({gather:'벌목',wood:'요리',cook:'채집'}[key])+' 장면 보기 →';
- show(0)
 }
+function craft(path){
+ rows=path?pathRows:pages.craft[3];
+ renderStrip();show(1);
+}
+$('#path').onclick=$('#plank').onclick=()=>craft(true);
+$('#fence').onclick=()=>craft(false);
 function move(d){
  const i=part+d;
  if(i>=rows.length&&pages[key][4])location.hash=pages[key][4];
@@ -116,6 +153,7 @@ function move(d){
 }
 $('#prev').onclick=()=>move(-1);
 function advance(){
+ if(key==='craft'&&part===0)return craft(false);
  if(key==='cook'&&part===0)return cookPractice();
  if(fire!==null)return takeOut();
  move(1)

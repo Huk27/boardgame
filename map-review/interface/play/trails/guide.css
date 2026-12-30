@@ -13,13 +13,19 @@ header>div{min-height:61px;color:var(--soft);font-size:14px}
 header strong{color:var(--ink);font-size:16px}
 main{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,21vw,280px);gap:0 28px}
 nav,.head,#more{grid-column:1/-1}
-nav{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:26px}
+nav{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:26px}
 nav a{text-align:center;border:1px solid var(--line);color:var(--soft);font-weight:700;border-radius:9px;padding:11px 0}
 nav a[aria-current],#strip button[aria-pressed=true]{color:var(--lime);border-color:#9ec580;background:#244238}
 .head{padding:24px 0 18px}
 h1{font-size:clamp(24px,2.7vw,32px);line-height:1.34;letter-spacing:-.05em}
 .head span{font-size:14px;color:var(--soft)}
 #frame{position:relative}
+/* The same 1280×720 coordinate system as the two item controls in the captured menu. */
+#parts{position:absolute;inset:0;pointer-events:none}
+#parts button{position:absolute;pointer-events:auto;top:74.16667%;width:14.84375%;height:6.38889%;border-radius:4px}
+#parts button:hover{box-shadow:0 0 0 2px var(--gold);background:#ffeb9e2b}
+#plank{left:61.71875%}
+#fence{left:77.34375%}
 #screen{width:100%;display:block;overflow:hidden;border-radius:10px;position:relative;aspect-ratio:16/9;outline:1px solid #e6bf7d63;background:#172723}
 img{display:block;image-rendering:pixelated;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
 #screen span{position:absolute;bottom:10px;right:10px;background:#09201ddd;color:#fff9e9;border:1px solid #ffffff44;border-radius:6px;font-size:13px;padding:5px 10px}
@@ -32,6 +38,9 @@ figcaption{margin-top:20px;gap:22px;min-height:92px}
 .controls{flex-shrink:0;gap:7px}
 .controls button,#close{border:1px solid #4a695f;border-radius:9px;min-height:49px;font-weight:700}
 #next{padding:8px 18px;min-width:138px;background:var(--lime);border-color:var(--lime);color:#1c3223;box-shadow:0 2px #689545}
+#path,#next.choice{padding:8px 13px;min-width:106px}
+#path{border-color:#9ec580;background:#244238;color:var(--lime)}
+#path:hover{background:#345449}
 #next:hover{background:#d9ffa2}
 #prev{width:49px;font:28px/1 system-ui}
 #strip{display:flex;flex-direction:column;gap:12px}
@@ -54,24 +63,26 @@ dialog p{padding:16px 95px 16px 18px}
  #strip small{font-size:12px}
 }
 @media(max-width:700px){
- nav{grid-template-columns:repeat(4,1fr);gap:5px;margin-top:14px}
+ nav{grid-template-columns:repeat(5,1fr);gap:5px;margin-top:14px}
  nav a{padding:8px 0;font-size:15px}
- nav a:last-child{grid-column:span 2}
  header>div{min-height:50px;font-size:13px}
  header strong{font-size:14px}
  .head{padding:18px 0 12px}
  h1{font-size:23px}
  .head span{display:none}
  #screen{aspect-ratio:1.4}
- main.cook #screen{aspect-ratio:16/9}
- main.cook #screen span{top:4px;bottom:auto;right:4px;font-size:10px}
+ main.menu #screen{aspect-ratio:16/9}
+ main.making #screen{aspect-ratio:1.2}
+ main.making #frame{overflow:hidden;border-radius:10px}
+ main.making #scene,main.making #parts{position:absolute;inset:auto -3% -3.5% auto;width:182%;height:auto;aspect-ratio:16/9}
+ main.menu #screen span{top:4px;bottom:auto;right:4px;font-size:10px}
  #screen span{padding:3px 7px;font-size:12px;bottom:6px;right:6px}
  figcaption{display:block;margin:12px 2px 0}
  #what{font-size:18px}
  #how{font-size:16px;min-height:3.1em}
  .controls{margin-top:11px}
  #prev{width:54px}
- #next{flex:1}
+ #next,#path{flex:1}
  #strip{gap:5px;margin-top:20px}
  #strip button{flex-direction:column;justify-content:flex-start;padding:4px 4px 7px;text-align:center;font-size:13px;min-width:0}
  #strip .zoom{width:100%;aspect-ratio:1.45;height:auto}
@@ -91,4 +102,4 @@ dialog p{padding:16px 95px 16px 18px}
 #heat::before{bottom:113%}
 #heat::after{top:113%}
 #heat i{z-index:1}
-main.cook #strip img{transform:scale(1.65)}
+main.menu #strip img{transform:scale(1.65)}

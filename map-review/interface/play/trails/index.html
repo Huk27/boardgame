@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#10211f">
 <link rel="icon" href="data:,">
 <title>농장의 하루 · 실제 게임 화면</title>
-<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="guide.css?v=10">
 </head>
 <body>
 <header><div>
@@ -21,6 +21,10 @@
  <div class="head"><h1></h1><span>고닷 실험 버전</span></div>
  <figure>
   <div id="frame"><button id="screen" aria-label="게임 화면 크게 보기"><img id="scene" width="1280" height="720" alt=""><span>크게 보기 ⤢</span></button>
+   <div id="parts" hidden>
+    <button id="plank" aria-label="화면에서 나무 길 고르기"></button>
+    <button id="fence" aria-label="화면에서 울타리 고르기"></button>
+   </div>
    <div id="heat" hidden><i></i></div>
    <button id="pot" aria-label="불 조절" hidden></button>
   </div>
@@ -28,6 +32,7 @@
    <div class="copy" aria-live="polite"><div class="sub"><span id="num"></span><strong id="what"></strong></div><p id="how"></p></div>
    <div class="controls">
     <button id="prev" aria-label="이전 장면">‹</button>
+    <button id="path" hidden>나무 길 →</button>
     <button id="next"></button>
    </div>
   </figcaption>
@@ -36,6 +41,6 @@
  <div id="more"><p id="tip"></p><a id="practice"></a></div>
 </main>
 <dialog aria-label="실제 게임 화면 원본"><button id="close">닫기 ×</button><img alt=""><p></p></dialog>
-<script type="module" src="guide.js"></script>
+<script type="module" src="guide.js?v=10"></script>
 </body>
 </html>
