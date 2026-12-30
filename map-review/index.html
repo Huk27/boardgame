@@ -7,44 +7,53 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#101722">
 <link rel="icon" href="data:,">
-<title>광산 탐험 · 농장의 하루</title>
+<title>이동과 전투 · 농장의 하루</title>
 <script>
 const fragment=location.hash.slice(1)
 if(['court','river','dragon','night'].includes(fragment))location.replace('garden.html'+location.hash)
 else if(['cavern','descent','cutlass','riposte','pierce','quake','flank','shade'].includes(fragment))location.replace('depths.html'+location.hash)
-else if(fragment&&!['fork','ferry','bloom','crown'].includes(fragment))location.replace('guide.html'+location.hash)
+else if(['fork','ferry','bloom','crown'].includes(fragment))location.replace('routes.html'+location.hash)
+else if(fragment&&!['runthrough','strafe','timing','turnback','drive','impact','farmwalk','square'].includes(fragment))location.replace('guide.html'+location.hash)
 </script>
 <link rel="stylesheet" href="depths/style.css">
-<link rel="stylesheet" href="routes/style.css">
+<link rel="stylesheet" href="motion/style.css">
 </head>
 <body>
 <header><div class="wrap">
- <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#bc844d" d="M2 16h2v-2h2v-2h2v-2h2V8h2V6h2V4h2v3h-2v2h-2v2h-2v2H8v2H6v2H4v2H2z"/><path fill="#99dfdb" d="M3 3h7v1h3v2h2v2h2v3h1v6h-2v-4h-2v-3h-2V8H9V6H6V5H2z"/><path fill="#fff4d2" d="M3 3h7v1h3v2h2v2h-2V7h-2V5H9V4H3zM5 8h1v1h1v1H6v1H5v-1H4V9h1z"/></svg>농장의 하루 <span>광산 탐험</span></a>
- <div class="jump"><a href="depths.html">무기별 전투</a><a href="archive.html">지난 작업 ↗</a></div>
+ <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#bc844d" d="M2 16h2v-2h2v-2h2v-2h2V8h2V6h2V4h2v3h-2v2h-2v2h-2v2H8v2H6v2H4v2H2z"/><path fill="#99dfdb" d="M3 3h7v1h3v2h2v2h2v3h1v6h-2v-4h-2v-3h-2V8H9V6H6V5H2z"/><path fill="#fff4d2" d="M3 3h7v1h3v2h2v2h-2V7h-2V5H9V4H3zM5 8h1v1h1v1H6v1H5v-1H4V9h1z"/></svg>농장의 하루 <span>이동과 전투</span></a>
+ <div class="jump"><a href="routes.html">광산 지도</a><a href="archive.html">지난 작업 ↗</a></div>
 </div></header>
 <main class="wrap">
- <nav aria-label="광산 층 선택">
-  <a href="#fork"><b>6층</b> 두 갈래 갱도</a>
-  <a href="#ferry"><b>7층</b> 물결 나루</a>
-  <a href="#bloom"><b>8층</b> 울림 광맥</a>
-  <a href="#crown"><b>9층</b> 보스전</a>
+ <nav aria-label="플레이 장면">
+  <a href="#runthrough">화로왕 실전</a>
+  <a href="#farmwalk">농장 일하기</a>
+  <a href="#square">마을 이동</a>
+  <a href="#strafe">이동 공격</a>
+  <a href="#timing">저스트 회피</a>
+  <a href="#turnback">검 · 반사</a>
+  <a href="#drive">단검 · 관통</a>
+  <a href="#impact">망치 · 충돌</a>
  </nav>
  <section class="stage">
   <div class="film">
-   <button id="plan" hidden aria-label="지도 확대"><img alt=""></button>
-   <video controls muted playsinline loop preload="metadata" aria-label="본편 광산 플레이 녹화"></video>
-   <div class="bar"><button id="switch">전체 지도</button><span></span><button id="speed" type="button">보통 속도</button><button id="again" type="button">처음부터 ↺</button></div>
+   <video controls muted playsinline loop preload="metadata" aria-label="본편 전투 녹화"></video>
+   <div class="bar">
+    <div class="inputs" aria-label="녹화 당시 입력">
+     <span>입력</span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>좌클릭</kbd><kbd>우클릭</kbd><kbd>Space</kbd><kbd>Shift</kbd>
+    </div>
+    <div class="options"><button id="speed" type="button">속도 1×</button><button id="again" type="button">처음부터 ↺</button></div>
+   </div>
   </div>
   <div class="info" aria-live="polite">
    <small id="tag"></small>
    <h1></h1>
    <p id="how"></p>
-   <div class="enemy"><b></b><p></p></div>
+   <div class="keys"></div>
    <button id="next" type="button"></button>
   </div>
  </section>
- <footer><span>후속작 본편 시안 · 6~9층에서 녹화했습니다. 46~49층과 86~89층은 광석과 적 구성이 달라집니다.</span><a href="depths.html#riposte">검으로 반사하는 장면 ↗</a></footer>
+ <footer><span>후속작 본편 녹화 · 무음 · 영상 아래에서 누른 키가 빛납니다.</span><div class="jump"><a href="routes.html#crown">이전 화로왕 전투 ↗</a><a href="depths.html">지난 무기 조작 ↗</a></div></footer>
 </main>
-<script type="module" src="routes/guide.js"></script>
+<script type="module" src="motion/guide.js"></script>
 </body>
 </html>

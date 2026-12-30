@@ -1,0 +1,31 @@
+.jump,.inputs,.options{display:flex;align-items:center;gap:20px}
+nav{display:grid;grid-template-columns:repeat(8,1fr)}
+nav a{text-align:center;padding-inline:3px}
+.inputs,.options{gap:6px}
+.inputs{margin-right:auto;color:#9baebd}
+.inputs span{font-size:13px;padding-right:5px}
+.inputs kbd{font:600 13px/24px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#a6b6c3;background:#131d28;min-width:26px;text-align:center;border-color:#304152;transition:background .08s,color .08s}
+.inputs .lit{color:#122332;background:#9ce5d8;border-color:#d4fff5}
+.inputs .lit:nth-child(6),.inputs .lit:nth-child(7){background:#ffcf84;border-color:#ffe5bd}
+#speed{color:var(--accent);border-color:#496e70;min-width:86px}
+.bar{height:auto;min-height:64px;flex-wrap:wrap;padding:13px;justify-content:flex-end}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:9px 10px;align-items:baseline;margin:24px 0}
+.keys kbd{justify-self:start;min-width:52px;text-align:center}
+.keys span{font-size:15px;color:#ccd6df}
+.keys .note{grid-column:1/-1;color:#a2b6c9;font-size:13px;margin-top:6px;line-height:1.6}
+.jump a:hover,footer a:hover{color:white;text-decoration:underline}
+[hidden]{display:none!important}
+@media(min-width:1011px) and (max-width:1190px){.info{padding:20px}.keys{margin:17px 0}.inputs{gap:4px}.inputs span{display:none}.inputs kbd{padding-inline:4px}}
+@media(max-width:1010px){nav{grid-template-columns:repeat(4,1fr)}.keys{margin:18px 0}}
+@media(max-width:665px){
+ .brand span{display:none}.jump{gap:15px}
+ .inputs{width:100%;justify-content:space-between;gap:2px}
+ .inputs kbd{padding:0 5px;min-width:22px;font-size:12px}
+ .inputs span{display:none}.bar{padding:10px;gap:8px}
+ .options{gap:9px}.bar button{padding:4px 12px}
+ .keys span{font-size:14px}
+}
+@media(max-width:365px){.bar{padding:7px}.inputs kbd{font-size:11px;padding:0 3px;min-width:19px}.jump{gap:10px}}
+@media(prefers-reduced-motion:reduce){.inputs kbd{transition:none}}
+
+@media(max-width:410px){nav{font-size:12px;gap:4px}nav a{padding:8px 0;letter-spacing:-.05em}}
