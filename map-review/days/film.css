@@ -57,6 +57,8 @@ footer{border-top:1px solid var(--border);padding:22px 0 36px;margin-top:32px;ga
 .buttons{gap:5px}
 #keys kbd{display:grid;place-items:center;width:29px;height:26px;color:#98b8b7;border:1px solid #4a6465;box-shadow:0 2px #364b4e;border-radius:5px;font:700 15px/1 system-ui,sans-serif}
 #keys kbd:nth-child(5){margin-left:5px}
+#keys kbd[hidden]{display:none}
+#keys kbd:nth-child(n+7){width:auto;min-width:36px;padding:0 5px;order:-1}
 #keys .down{color:#112b2c;background:var(--mint);border-color:#b9ffdb;box-shadow:0 2px #4d967f}
 #keys .down:nth-child(n+5){background:var(--gold);border-color:#ffedb4;box-shadow:0 2px #aa763d}
 #scene{margin-left:auto;color:var(--gold);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;min-width:0}
