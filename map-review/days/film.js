@@ -1,5 +1,11 @@
 "use strict";
 const clips=[
+["토요 장터","basketday","사과에 수선화를 곁들이면","사과를 찾는 손님이 숲에서 주운 것도 있냐고 물어요. 잘못 고른 치즈는 그대로 두고, 수선화를 골라 두 개를 담아요. 130원에 묶음값 26원을 더 받았어요.","X로 좌판 열기 · C로 추가 주문 듣기 · 좌우로 고르고 X",[[0,"좌판 열기"],[3.88,"사과 주문"],[4.95,"추가 주문"],[5.9,"다시 고르기"],[7.52,"수선화 선택"],[8.5,"156원 받기"]],10.47],
+["토요 장터","treat","치즈는 덤으로 드릴게요","사과와 치즈를 함께 팔면 396원이에요. 이번엔 아는 이웃에게 치즈를 덤으로 줬어요. 두 품목이 가방에서 빠지고 사과값 100원과 친밀도 25를 얻어요.","C로 추가 주문 듣기 · 좌우로 치즈 선택 · X는 묶음 판매, C는 덤",[[0,"두 번째 손님"],[3.9,"사과 한 개"],[4.95,"가공품도 하나"],[6.6,"판매와 덤 중 선택"],[7.64,"치즈 건네기"]],9.6],
+["빛돌 동굴","lantern","네 칸 밖에서 등불 켜기","빛돌을 안고 잠깐 멈추면 빛이 차올라요. 등불과 같은 줄에서 원이 금빛으로 바뀌었을 때 던지면 어두웠던 방이 환해져요. 등 앞까지 걸어가 X로 켜도 돼요.","X로 빛돌 들기 · 등불을 보고 C로 던지기",[[0,"첫 방"],[0.59,"빛돌 들기"],[1.24,"금빛 원"],[2.09,"던지기"],[2.7,"등불에 명중"],[4.4,"밝아진 방"]],6.87],
+["빛돌 동굴","crossing","빛돌을 따라 물 건너기","건너편에 두 원이 보이면 빛돌을 먼저 던져요. 돌이 날아가는 동안 같은 쪽으로 걸음을 이어 가면 물을 훌쩍 뛰어넘고, 착지하며 반짝이는 돌을 받아요.","X로 들기 · C로 던지고 곧바로 이동 방향 유지",[[0,"물가에서 준비"],[0.6,"빛돌 들기"],[1.2,"착지점 확인"],[2.13,"던지고 도약"],[2.78,"맞은편에서 받기"],[4,"다음 물가로"]],5.37],
+["모닥불과 길 안내","trout","송어를 뒤집고, 내일은 산으로","파란 구간에서 송어를 뒤집고 초록 구간에 꺼내면 회복량이 두 배예요. 이웃과 나눠 먹고 다음 날 아침 소식을 클릭하니 산 호수에 큰 물고기가 떴어요.","불 앞에서 X · 파란색에서 X로 뒤집기 · 초록색에서 X로 함께 먹기",[[0,"모닥불 앞"],[0.9,"송어 굽기"],[2.65,"공중에서 뒤집기"],[4.97,"양면 구이"],[8.84,"다음 날"],[10.08,"오늘의 소식"],[11.46,"산 호수"]],14.97],
+["모닥불과 길 안내","savegrill","타기 직전, 감자 구하기","한 면만 구울 때는 노란 구간에 꺼내면 돼요. 놓쳤다면 빨간 구간에서 한 번 뒤집어 보세요. 이 감자는 뒷면까지 익혀 원래 회복량의 1.5배를 얻었어요.","X로 굽기 · 빨간색에서 X로 뒤집기 · 노릇해지면 다시 X",[[0,"감자 한 알"],[0.9,"굽기 시작"],[3.48,"노릇노릇"],[7.93,"타기 직전"],[8.54,"한 번 뒤집기"],[10.81,"함께 먹기"]],14.7],
 ["물가와 밭","stones","물수제비 다섯 번, 첫 입질","낚싯대를 들고 물가에서 X를 눌러요. 노란 원에 맞춰 다섯 번 튕기면 물고기가 모여요. 30초 안에 물결 안으로 던지면 두 번까지 입질이 빨라져요.","X로 한 번씩 튕기기 · C를 눌렀다 떼서 던지기",[[0,"물가에서 준비"],[1.7,"첫 번째 원"],[4.24,"다섯 번째 원"],[6,"물결 안으로"],[8.29,"입질"],[9.75,"줄 감기"],[15.6,"선피쉬 15cm"]],16.2],
 ["물가와 밭","retry","한 번 놓치고, 세 번 톡톡","X를 계속 누르니 첫 돌이 가라앉아요. 이번엔 손을 뗐다가 두 원이 포개질 때마다 눌러요. 세 번만 성공해도 빠른 입질 한 번을 얻어요.","X를 짧게 한 번씩 · 놓치면 같은 자리에서 다시 X",[[0,"길게 누르기"],[1.68,"첫 실패"],[2.45,"다시 시작"],[4.8,"세 번째 원"],[6.16,"빠른 입질 한 번"]],7.77],
 ["물가와 밭","jetty","폭포 앞에서 어디로 던질까","소식에 나온 물고기를 찾아 산길을 14칸 걸어요. 바위 옆에서 모퉁이를 돌아 물가에 서면 찌를 던질 방향이 보여요.","시계 아래 소식 클릭 · 점을 따라 이동 · 물 쪽으로 C",[[0,"산 호수"],[0.46,"길 안내 켜기"],[2.1,"바위 돌아가기"],[4.06,"물가에 도착"],[4.7,"찌 던지기"]],8.03],
@@ -47,14 +53,42 @@ const ids=order.map(c=>c[1]);
 const stills='outing family pasture dairy craft gather wood cook harvest fish mine fight'.split(' ');
 const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const link=(key,name)=>{const a=document.createElement('a');a.href='#'+key;a.textContent=name;return a};
-let selected=-1,slow=false;
+const latest=['basketday','treat','lantern','crossing','trout','savegrill'];
+let selected=-1,slow=false,queuing=false,resumeLoop=true;
+function playlist(on){
+ if(on&&!queuing)resumeLoop=film.loop;
+ if(queuing&&!on)film.loop=resumeLoop;
+ queuing=on;
+ if(on)film.loop=false;
+ $('loop').setAttribute('aria-pressed',String(film.loop));
+ $('latest').setAttribute('aria-pressed',String(on));
+ $('latest').textContent=on?'이어보기 끄기  ·  '+(latest.indexOf(ids[selected])+1)+' / '+latest.length:'▶ 새 영상 '+latest.length+'편 이어보기';
+}
+$('latest').onclick=()=>{
+ if(queuing){playlist(false);return}
+ if(location.hash==='#latest'){
+   playlist(true);
+   film.currentTime=0;start();
+ }else{
+   playlist(true);location.hash='latest';
+ }
+};
+film.addEventListener('ended',()=>{
+ if(!queuing)return;
+ const key=latest[latest.indexOf(ids[selected])+1];
+ if(key)location.replace('#'+key);
+ else playlist(false);
+});
 function start(){
  const promise=film.play();
  if(promise)promise.catch(()=>{});
 }
 function loadClip(){
- const i=ids.indexOf(location.hash.slice(1));
+ const listStart=location.hash==='#latest';
+ const i=ids.indexOf(listStart?latest[0]:location.hash.slice(1));
  selected=i<0?0:i;
+ const explicit=queuing;
+ playlist(listStart||(queuing&&i>=0&&latest.includes(ids[i])));
  const [group,key,title,desc,how,chapters]=order[selected];
  const groupClips=order.filter(c=>c[0]===group);
  const next=order[(selected+1)%order.length];
@@ -80,7 +114,20 @@ function loadClip(){
  $('next').href='#'+next[1];$('next').textContent='이어서  '+next[2]+' →';
  $('still').hidden=!stills.includes(key);$('still').href='guide.html#'+key;
  $('link').textContent='링크 복사';
- $('detail').textContent=group==='물가와 밭'?(key==='tandem'?'배우자와 두 밭을 준비한 아침입니다. 기존의 물 주기와 도시락도 선택할 수 있어요.':key==='bridge'||key==='jetty'?'오늘의 소식을 미리 설정했습니다. 안내를 켠 뒤 이동과 지역 전환은 게임에서 직접 진행했습니다.':'대나무 낚싯대를 들고 폭포 앞에서 시작했습니다. 입질까지 기다리는 시간에만 보너스가 붙습니다.'):group==='모닥불과 길 안내'?'모닥불 체험의 F5로 잠자리에 들고 F6으로 소식을 들은 곳까지 이동했습니다. 밤 정산과 지역 간 이동은 생략했습니다.':key==='fond'?'시험 농장에서 실제로 잠들고 다음 날 주점으로 이동해 앞 영상에서 얻은 보상을 받았습니다.':'';
+ const details={
+  '토요 장터':'맑은 토요일에 농산물과 손님을 준비했습니다. 묶음값은 두 상품 합계의 20%로 최대 90원입니다. 추가 주문을 받지 않고 처음부터 한 개만 팔 수도 있어요.',
+  '빛돌 동굴':'방 앞에 빛돌을 준비했습니다. 이동과 투척, 착지 여부는 게임에서 판정합니다.',
+  '모닥불과 길 안내':'모닥불 체험의 F5로 자고 F6으로 소식을 들은 곳에 갔습니다. 밤 정산과 지역 간 이동은 생략했습니다.',
+  '물가와 밭':'대나무 낚싯대를 들고 폭포 앞에서 시작했습니다. 입질까지 기다리는 시간에만 보너스가 붙습니다.'
+ };
+ const notes={
+  jetty:'오늘의 소식을 미리 설정했습니다. 안내를 켠 뒤 걸어서 이동했습니다.',
+  bridge:'오늘의 소식을 미리 설정했습니다. 마을에서 바닷가까지 직접 걸어서 이동했습니다.',
+  tandem:'배우자와 두 밭을 준비한 아침입니다. 기존의 물 주기와 도시락도 선택할 수 있어요.',
+  savegrill:'이웃이 모닥불 앞에 앉은 상태에서 시작했습니다. 이미 뒤집은 음식은 다시 뒤집을 수 없습니다.',
+  fond:'시험 농장에서 실제로 잠들고 다음 날 주점으로 이동해 앞 영상에서 얻은 보상을 받았습니다.'
+ };
+ $('detail').textContent=notes[key]||details[group]||'';
  $('chapters').replaceChildren(...chapters.map(([at,label])=>{
   const b=document.createElement('button'),t=document.createElement('span');
   t.textContent=time(at);b.append(t,label);b.dataset.at=at;
@@ -92,8 +139,11 @@ function loadClip(){
  }));
  document.title=title+' · 농장의 하루';
  film.setAttribute('aria-label',title);film.poster='days/'+key+'.jpg';
- film.src='days/'+key+'.mp4';film.muted=true;film.playbackRate=slow ? 0.5 : 1;
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start();
+ const file='days/'+key+'.mp4';
+ if(film.getAttribute('src')===file && !film.error)film.currentTime=0;
+ else film.src=file;
+ film.muted=true;film.playbackRate=slow ? 0.5 : 1;
+ if(explicit||!matchMedia('(prefers-reduced-motion: reduce)').matches)start();
  if(i>=0)window.scrollTo(0,0);
 }
 film.addEventListener('timeupdate',()=>{
@@ -102,7 +152,7 @@ film.addEventListener('timeupdate',()=>{
 });
 $('restart').onclick=()=>{film.currentTime=0;start()};
 $('slow').onclick=()=>{slow=!slow;film.playbackRate=slow ? 0.5 : 1;$('slow').setAttribute('aria-pressed',String(slow))};
-$('loop').onclick=()=>{film.loop=!film.loop;$('loop').setAttribute('aria-pressed',String(film.loop))};
+$('loop').onclick=()=>{if(queuing){resumeLoop=false;playlist(false)}film.loop=!film.loop;$('loop').setAttribute('aria-pressed',String(film.loop))};
 $('link').onclick=async()=>{
  const u=new URL(location.href);u.hash=ids[selected];
  try{await navigator.clipboard.writeText(u.href);$('link').textContent='복사 완료'}
