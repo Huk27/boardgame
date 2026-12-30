@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#102421">
+<link rel="icon" href="data:,">
+<title>농장의 하루 · 손으로 해 보기</title>
+<link rel="stylesheet" href="garden.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../#pins">‹ 화면 검토실</a><span>플레이 시안</span><button id="reset">처음부터 ↻</button></div></header>
+<main class="wrap">
+<div class="intro"><h1>농장의 하루</h1><p>한 농장주로 여덟 가지 일을 해 보세요. 수확한 작물과 잡은 물고기는 가방으로 갑니다.</p></div>
+<nav aria-label="해 볼 일"></nav>
+<div class="desk">
+ <section class="meadow" aria-label="농장 모습">
+  <div class="frame"><canvas id="farm" width="200" height="116" role="img" aria-label="농장 풍경과 농장주"></canvas></div>
+  <div class="readout"><div id="summary"></div><a id="talent" href="#skill"></a></div>
+ </section>
+ <section class="panel" aria-labelledby="title">
+  <div class="sub"><span id="label"></span><a id="inspect" href="../#pins">게임 화면 보기 ↗</a></div>
+  <h2 id="title"></h2><p id="lead"></p>
+  <div id="game"></div>
+  <p id="note" role="status" aria-live="polite"></p>
+ </section>
+ <section id="picnic" aria-label="선택 과제"></section>
+</div>
+<div class="foot"><p>연습용 웹 시안입니다. 게임 저장 파일과 연결되지 않으며 새로고침하면 초기화됩니다.</p><a href="../">화면 44개 비교하기 →</a></div>
+</main>
+<script src="../stamps.js?v=98"></script>
+<script src="paint.js"></script>
+<script src="garden.js"></script>
+</body>
+</html>

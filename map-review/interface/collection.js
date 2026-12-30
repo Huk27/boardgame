@@ -2,7 +2,7 @@
 // Individual layers, separate from the shots of the composited UI.
 const collection=$('#collection'), drawer=$('#drawings');
 const groups=['메뉴 아이콘','지도 간판','풍경 시계','가방과 지도','창과 단추','큰 그림'];
-const labels={screen:'전체 화면',lens:'화면 확대',type:'글과 창 크기',sync:'화면 찢김 막기',flash:'번쩍임',resume:'더 할래요',cabin:'처음 화면으로',door:'게임 끄기',music:'음악',volume:'소리',wind:'바람과 물',foot:'발소리',run:'달리기',pause:'일시 정지',sling:'새총',speech:'대화',bench:'제작',sort:'정리',hat:'모자',ring:'반지',boots:'신발',more:'다음 대사',end:'대화 끝',crest:'첫 화면 간판',workshop:'작업대'};
+const labels={yard:'목공소 뜰',paddock:'목장 풀밭',post:'편지',pan:'조리법',thread:'재봉실',flame:'벼림',dyes:'염료',bird:'입양',crate:'보관함',spade:'광산',bracket:'모루',screen:'전체 화면',lens:'화면 확대',type:'글과 창 크기',sync:'화면 찢김 막기',flash:'번쩍임',resume:'더 할래요',cabin:'처음 화면으로',door:'게임 끄기',music:'음악',volume:'소리',wind:'바람과 물',foot:'발소리',run:'달리기',pause:'일시 정지',sling:'새총',speech:'대화',bench:'제작',sort:'정리',hat:'모자',ring:'반지',boots:'신발',more:'다음 대사',end:'대화 끝',crest:'첫 화면 간판',workshop:'작업대'};
 function sectionOf(key,w){
   if(w>100)return 5;
   if(key.startsWith('book/간판_'))return 1;

@@ -151,3 +151,9 @@ dialog .above{border-bottom:var(--border)}
  .bar{flex-wrap:wrap;padding:12px 0;gap:8px}
  .related{width:100%;order:1;gap:15px;margin:0;font-size:13px}
 }
+.related .play{color:var(--accent)}
+@media(max-width:1060px){#meta{display:none}}
+@media(max-width:840px){
+ .bar{flex-wrap:wrap;padding:12px 0;gap:8px}
+ .related{width:100%;order:1;gap:15px;margin:0;font-size:13px}
+}
