@@ -5,53 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b1420">
+<meta name="theme-color" content="#101722">
 <link rel="icon" href="data:,">
-<title>반월정원 · 전투 체험</title>
+<title>광산 전투 · 농장의 하루</title>
 <script>
-if(location.hash&&!['#court','#river','#dragon','#night'].includes(location.hash))location.replace('guide.html'+location.hash)
+const fragment=location.hash.slice(1)
+if(['court','river','dragon','night'].includes(fragment))location.replace('garden.html'+location.hash)
+else if(fragment&&!['cavern','descent','cutlass','riposte','pierce','quake','flank','shade'].includes(fragment))location.replace('guide.html'+location.hash)
 </script>
-<link rel="stylesheet" href="garden/style.css?v=2">
+<link rel="stylesheet" href="depths/style.css">
 </head>
 <body>
 <header><div class="wrap">
- <a class="logo" href="./" aria-label="반월정원 첫 화면"><svg width="40" height="40" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffcd76" d="M14 1h5v2h-4v2h-4v4H9v9h2v4h4v2h9v-2h3v-3h2v5h-2v2h-3v2H10v-2H7v-3H4v-4H2v-8h2V7h3V4h4V2h3z"/><path fill="#f9f5dd" d="M21 3h2v5h2v2h5v2h-5v2h-2v5h-2v-5h-2v-2h-5v-2h5V8h2z"/><path fill="#8bf6d7" d="M1 25h5v2h4v2h6v2H5v-2H1zm28-10h3v3h-3z"/></svg>반월정원</a>
- <a class="archive" href="archive.html">지난 작업 <span>↗</span></a>
+ <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#bc844d" d="M2 16h2v-2h2v-2h2v-2h2V8h2V6h2V4h2v3h-2v2h-2v2h-2v2H8v2H6v2H4v2H2z"/><path fill="#99dfdb" d="M3 3h7v1h3v2h2v2h2v3h1v6h-2v-4h-2v-3h-2V8H9V6H6V5H2z"/><path fill="#fff4d2" d="M3 3h7v1h3v2h2v2h-2V7h-2V5H9V4H3zM5 8h1v1h1v1H6v1H5v-1H4V9h1z"/></svg>농장의 하루 <span>광산 전투</span></a>
+ <a href="archive.html">지난 작업 ↗</a>
 </div></header>
 <main class="wrap">
- <nav aria-label="전장 선택">
-  <a href="#court"><small>01</small>꽃비 마당</a>
-  <a href="#river"><small>02</small>수로</a>
-  <a href="#dragon"><small>03</small>이무기</a>
-  <a href="#night"><small>60초</small>달밤 도전</a>
+ <nav aria-label="장면 선택">
+ <a href="#cavern">광산 실전</a><a href="#descent">층 이동</a><a href="#cutlass">검 연속기</a><a href="#riposte">검 반사</a><a href="#pierce">단검</a><a href="#quake">망치</a><a href="#flank">협공</a><a href="#shade">그림자</a>
  </nav>
- <section id="theater" aria-label="전투 화면">
-  <div class="display">
-   <video muted loop playsinline preload="metadata" poster="garden/open0.png?v=2" aria-label="고닷 플레이 영상"></video>
+ <section class="stage">
+  <div class="film">
+   <video controls muted playsinline loop preload="metadata" aria-label="본편 광산 플레이 녹화"></video>
+   <div class="bar"><span>본편 녹화 · 무음</span><button id="speed" type="button">보통 속도</button><button id="again" type="button">처음부터 ↺</button></div>
   </div>
-  <div class="tools">
-   <button id="toggle" type="button">영상 일시정지</button>
-   <span id="kind">실제 플레이 녹화 · 느린 재생</span>
-   <button id="exit" hidden>체험 닫기</button>
-   <button id="full" title="화면 확대"><svg viewBox="0 0 18 18" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M1 6V1h5m6 0h5v5m0 6v5h-5m-6 0H1v-5"/></svg><span>크게 보기</span></button>
+  <div class="info" aria-live="polite">
+   <small id="tag"></small>
+   <h1></h1>
+   <p id="how"></p>
+   <div class="keys"></div>
+   <button id="next" type="button"></button>
   </div>
  </section>
- <section id="details" aria-live="polite">
-  <div class="where"></div>
-  <h1></h1>
-  <p id="how"></p>
-  <button id="play">여기서 플레이 <span>▶</span></button>
-  <p class="hint">처음 실행할 때 약 10MB를 불러와요.</p>
- </section>
- <section id="keys" aria-label="조작법">
-  <span><kbd>WASD</kbd> 이동</span>
-  <span><kbd>Space</kbd> 이동 중 돌진 · 제자리 반사</span>
-  <span><kbd>R</kbd> 다시 시작</span>
-  <span><kbd>P</kbd> 일시정지</span>
- </section>
- <section id="finger">왼손으로 방향을 밀면서 오른쪽을 눌러 돌진하세요. 멈춰서 누르면 제자리에서 튕겨 냅니다.</section>
- <footer><span>Godot · 1인 플레이 · 무음</span><a href="garden/licenses.txt">제작 도구와 글꼴</a></footer>
+ <footer><span>후속작 싱글 플레이 · <span id="note"></span></span><a href="guide.html#wing">몹끼리 충돌하는 장면 ↗</a></footer>
 </main>
-<script type="module" src="garden/guide.js?v=2"></script>
+<script type="module" src="depths/guide.js"></script>
 </body>
 </html>
