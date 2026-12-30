@@ -6,18 +6,18 @@ const tabs={
  mat:['멍석','+crate','pins','딸기만 골라 담기','손에 들 견본을 고르세요. 하나만 집으면 같은 품목 중 가장 좋은 것부터, 모두 담으면 그 품목만 바구니로 갑니다.'],
  skill:['솜씨','표_솜씨','talents','오늘의 특기','한 번에 하나만 쓸 수 있어요. 원할 때 바꾸거나 다시 눌러 해제하세요. 수확과 낚시에서 차이를 느껴 보세요.'],
  style:['꾸미기','+hat','mirror','다시 입고 싶은 옷','머리와 옷 색을 고른 뒤 차림을 저장하세요. 다른 차림으로 바꾼 뒤에도 번호를 누르면 돌아옵니다.'],
- gear:['장비','pair','mirror','좋아하는 색은 그대로','신발을 바꾸고 차림을 불러와 보세요. 신발 색과 장비 효과를 따로 고를 수 있습니다. 수치는 비교용 예시입니다.'],
+ gear:['장비','pair','mirror','좋아하는 색은 그대로','신발을 바꾸고 차림을 불러와 보세요. 신발 색과 장비 효과를 따로 고를 수 있습니다. 연습장에서는 신발마다 수확 범위도 달라집니다.'],
  fish:['낚시','fish','talents','첨벙, 그 순간에','물고기가 뛰어올랐다가 물에 닿을 때 한 번 더 누르면 줄을 더 감습니다. 노란 칸이 착수 전후의 기회예요.'],
  bee:['양봉','bee','plans','벌이 들르는 밭','첫 꽃은 튤립으로 두고 세 칸 안에 다른 종류의 꽃을 놓아 보세요. 꿀은 그대로여도 벌이 들르는 밭이 달라집니다.']
 };
 const names={berry:'딸기',root:'파스닙',rock:'돌',wood:'나무',fish:'물고기','+spade':'삽'};
 const spec=['빠른 수확','힘 모으기','물결 읽기'];
-const boots=[['광산 장화',4,1],['산책 신발',2,3],['늪지 장화',1,4]];
+const boots=[['가죽 장화',1,1],['운동화',1,0],['툰드라 장화',2,1]];
 const dyes=['밤색','먹색','꿀색','장미색','풀색','파랑'];
 const title=([k,n,g])=>names[k]+(g?' 금별':'')+' '+n+'개';
 const heap=()=>[['berry',0],['root',1],['berry',1],['berry',0],['root',0],['root',0]];
 function start(){
- return {look:[0,4,0,true,false],delivered:false,harvested:false,saved:[null,null,null],boot:0,focus:-1,
+ return {look:[0,4,0,true,false],delivered:false,harvested:false,saved:[null,null,null],berryCap:false,boot:1,focus:-1,
  bag:[['root',7],['berry',2],null,['rock',3],['berry',8],['+spade',1],['wood',5],null,['root',4],['rock',6],null,['berry',3]],
  pins:[1],left:6,heap:heap(),hand:'berry',basket:[],slow:true,plot:layout(0),undo:null}
 }
@@ -70,6 +70,7 @@ function show(message=''){
   if(a.hash==='#'+key)a.setAttribute('aria-current','page');
   else a.removeAttribute('aria-current')
  }
+ $('#try-combo').hidden=!['gear','pull','skill'].includes(key);
  $('#title').textContent=hint;$('#label').textContent='0'+n+' / 08　'+tab;
  $('#lead').textContent=text;$('#inspect').href='../#'+screen;$('#inspect').textContent=({pins:'가방',talents:'솜씨',mirror:'거울',plans:'목공소'})[screen]+' 화면 비교 ↗';
  $('#talent').textContent='특기 · '+(spec[s.focus]||'선택하기')+' ›';
@@ -93,7 +94,7 @@ function show(message=''){
   const shade=i=>'<div class="row shade"><b>'+['머리','웃옷','신발'][i]+'</b>'+colors.map((c,j)=>btn('color:'+i+':'+j,'<span role="img" aria-label="'+dyes[j]+'" style="background:#'+c[3]+'"></span>',s.look[i]===j)).join('')+'</div>';
   const fits=save=>'<div class="fits">'+s.saved.map((v,i)=>btn('wear:'+i,'차림 '+(i+1),v?undefined:null)).join('')+(save?s.saved.map((v,i)=>btn('save:'+i,(i+1)+'번에 저장')).join(''):'')+'</div>';
   if(key==='style'){
-   body=shade(0)+shade(1)+shade(2)+row(btn('hat','밀짚모자',s.look[3]),...(s.delivered?[btn('flowerPin','꽃핀',s.look[4])]:[]),btn('mix','무작위로 입기'))+fits(true);
+   body=shade(0)+shade(1)+shade(2)+row(btn('hat','밀짚모자',s.look[3]===true),...(s.berryCap?[btn('berryHat','딸기 모자',s.look[3]==='berry')]:[]),...(s.delivered?[btn('flowerPin','꽃핀',s.look[4])]:[]),btn('mix',s.berryCap?'무작위':'무작위로 입기'))+fits(true);
    note='차림은 장비의 능력치와 별개로 저장돼요.'
   }else{
    body='<div class="choice">'+boots.map(([b,d,m],i)=>btn('boot:'+i,b+'<small>방어 +'+d+'　면역 +'+m+'</small>',s.boot===i)).join('')+'</div><div style="height:14px"></div>'+shade(2)+fits(false)+'<div class="helper"><a href="#style">꾸미기에서 차림 저장하기 →</a></div>';
@@ -146,7 +147,8 @@ function interact(action){
  case 'boot':s.boot=i;msg=boots[i][0]+' 착용 · '+dyes[s.look[2]]+' 유지';break;
  case 'color':s.look[i]=j;msg=['머리','웃옷','신발'][i]+' · '+dyes[j]+' 선택';break;
  case 'flowerPin':if(s.delivered)s.look[4]=!s.look[4];break;
- case 'hat':s.look[3]=!s.look[3];break;
+ case 'hat':s.look[3]=s.look[3]!==true;break;
+ case 'berryHat':if(s.berryCap)s.look[3]=s.look[3]==='berry'?false:'berry';break;
  case 'mix':s.look=[0,1,2].map(()=>Math.floor(Math.random()*6)).concat(!s.look[3],s.look[4]);break;
  case 'save':s.saved[i]=s.look.slice();msg=(i+1)+'번에 지금 차림을 저장했어요.';break;
  case 'wear':if(s.saved[i]){s.look=s.saved[i].slice();msg='차림 '+(i+1)+' 복원 · '+boots[s.boot][0]+' 효과 유지'}break;
@@ -220,7 +222,7 @@ function animate(now){
    }
   }
  }
- if(turn||((key==='bee'||key==='fish')&&!quiet.matches)&&now-last>48||now-last>180)draw(now);
+ if(!Combo.visible()&&(turn||((key==='bee'||key==='fish')&&!quiet.matches)&&now-last>48||now-last>180))draw(now);
  requestAnimationFrame(animate)
 }
 let last=-1;
@@ -232,9 +234,12 @@ function draw(now){
 }
 function navigate(){
  const id=location.hash.slice(1);
+ turn=null;
+ if(id==='combo'){Combo.open(key||'bag');return}
+ Combo.close();
  key=Object.hasOwn(tabs,id)?id:'bag';
  if(window.scrollY > 50)window.scrollTo(0,0);
- turn=null;show()
+ show()
 }
 $('nav').innerHTML=Object.entries(tabs).map(([id,[name,img]])=>'<a href="#'+id+'">'+icon(img)+name+'</a>').join('');
 $('#game').onclick=e=>{
@@ -242,9 +247,9 @@ $('#game').onclick=e=>{
  if(target&&!target.disabled)interact(target.dataset.do)
 };
 $('#game').onchange=e=>{if(e.target.id==='slow')s.slow=e.target.checked};
-$('#reset').onclick=()=>{s=start();turn=null;show('연습을 처음부터 다시 시작합니다.')};
+$('#reset').onclick=()=>{s=start();Combo.reset();turn=null;show('연습을 처음부터 다시 시작합니다.')};
 window.addEventListener('keydown',e=>{
- if(e.code!=='Space'||!['pull','fish'].includes(key)||e.target.matches('input,button:not(#act)'))return;
+ if(Combo.visible()||e.code!=='Space'||!['pull','fish'].includes(key)||e.target.matches('input,button:not(#act)'))return;
  e.preventDefault();if(!e.repeat)actionPress(performance.now())
 });
 window.addEventListener('hashchange',navigate);

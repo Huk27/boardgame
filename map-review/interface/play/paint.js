@@ -100,7 +100,25 @@ function farmer(x,y,look,t,bend=0,scale=1){
   for(const i of [12,13,14])blink[i]=head[i].replaceAll(/x[w|x]/g,i===13?'xx':'ff');
   pattern(-11,-38+bend,blink,p);
  }else pattern(-11,-38+bend,head,p);
- if(look[3])pattern(-15,-44+bend,[
+ if(look[3]==='berry')pattern(-13,-46+bend,[
+'.............dd...........',
+'........ddd.dlgd.dddd.....',
+'.......dlgmdlgmdgllgd.....',
+'........dglglmmlgmd.......',
+'.......xxddlmdddmxxx......',
+'.....xxcceedddeeeqqxx.....',
+'....xchhhhceeeeeheeeqx....',
+'...xchwwccehyceeheeeeqx...',
+'..xchwcfceeyeeeeeeheeqx...',
+'..xcwcceeeeeeehyeeyeeeqx..',
+'.xcceeeheeheeeeyeeeeeeqx..',
+'.xceeeeyeeeyeeeeeeqqqqqx..',
+'.xeeeeeqqqqqqqqqqqqxxxxx..',
+'.xqqqxxxxxxxxxxxxxxxsxxx..',
+'..xxxssssssssssssssxx.....',
+'.....xxxxxxxxxxxxxx.......'
+ ]);
+ else if(look[3])pattern(-15,-44+bend,[
 '..........xxxxxxxxxx..........',
 '........xxhyhyhyhyhhxx........',
 '.......xhyhyyhhyyhyyhhx.......',
