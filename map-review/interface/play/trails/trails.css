@@ -1,0 +1,113 @@
+[hidden]{display:none!important}
+.wrap{width:min(1100px,93%)}
+header .wrap{display:grid;grid-template-columns:1fr minmax(290px,37%) 1fr;min-height:66px}
+header nav{margin:0;grid-template-columns:repeat(3,1fr)}
+header nav a{font-size:16px;min-height:42px}
+#journal{justify-self:end;color:var(--gold);font-weight:700}
+.headline,.row,.cue,.goal>div,#stats,.tools,#actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.headline{padding:24px 0 20px;border-bottom:1px solid var(--edge)}
+.headline h1{font-size:31px}
+h2,aside strong{font-size:18px;margin:0;letter-spacing:-.045em}
+.columns{display:grid;grid-template-columns:minmax(0,630px) minmax(362px,1fr);gap:clamp(22px,4vw,52px);padding-top:18px}
+button{font-weight:650}
+.buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.buttons button,#actions button,#result button,#close{border:1px solid #38564e;border-radius:9px;min-height:45px;padding:6px 10px;background:#1a332e;font-size:15px}
+.buttons button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;padding:8px 0;color:var(--cool)}
+.buttons button[aria-pressed=true],#actions button[aria-pressed=true]{color:var(--bright);border-color:#add880;background:#254539}
+.buttons canvas{width:42px;height:42px}
+#jobs{width:min(55%,500px)}
+#jobs button{min-height:42px;font-size:15px}
+.buttons button:not(:disabled):hover,#actions button:not(:disabled):hover,#result button:hover{filter:brightness(1.16);border-color:var(--bright)}
+#stats{font-size:15px;font-weight:650;min-height:32px;margin-bottom:9px;font-variant-numeric:tabular-nums}
+#stats b,#best,#guide,.cue strong,#bare,#paper strong{color:var(--bright)}
+#stats em{color:var(--gold);font-style:normal}
+#stats i{display:block;border-radius:3px;background:#334a42;height:5px;overflow:hidden;margin-top:4px}
+#stats span{flex:1}
+#stats u,#time i{display:block;height:100%;background:#70e5d1}
+#stats span:nth-child(2) u,#time i{background:var(--gold)}
+#stats .risk u{background:#ff7765!important}
+#surface{position:relative;border:2px solid #57302a}
+#scene{display:block;width:100%;aspect-ratio:7/5;background:#213449}
+#points{position:absolute;inset:11.6667% 5.5556% 5%;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr)}
+#points button{border-radius:3px}
+#points button:focus-visible{outline-color:white;outline-offset:-2px}
+#result{position:absolute;inset:0;background:#0f1926c9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:14px}
+#result strong{font-size:26px;color:var(--gold)}
+#result p{max-width:380px}
+#actions{margin-top:8px}
+#actions button{flex:1;line-height:1.28;min-height:52px;padding:6px 3px;font-size:16px}
+#actions .go,#result #next{background:var(--bright);color:#162e27;border-color:var(--bright);box-shadow:0 2px #6d974d}
+#actions button.go[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+#actions button.guide{box-shadow:inset 0 -4px #ffd36d;border-color:#ffd36d}
+#actions button.guide.go{box-shadow:inset 0 -4px #538150}
+#actions #treasure{color:var(--gold)}
+#actions #strike{flex:2}
+.cue{margin-top:12px;min-height:28px}
+.cue span{font-size:14px;text-align:right;color:var(--cool)}
+#time{height:4px;margin:4px 0 10px;background:#29443d}
+.tools{margin-top:8px}
+.tools button,#bare{min-height:36px;font-size:14px}
+#undo,#reset,aside p,aside span,#tip,#paper p,dialog td{color:var(--cool)}
+#log,#tip{border-top:1px solid var(--edge);padding:12px 0 0;font-size:15px;line-height:1.6}
+#log{color:var(--gold);margin-top:3px;min-height:54px}
+.goal{border-bottom:1px solid var(--edge);padding-bottom:15px}
+#best,.row span{font-size:14px}
+#bonus{margin-top:5px;color:var(--gold);font-size:15px}
+aside .row{margin:16px 0 9px;min-height:32px}
+#combo{margin:18px 0;padding:15px 17px;border-radius:10px;background:#1a3733;line-height:1.52}
+#combo strong{color:#85e6d4;font-size:17px}
+#combo p{margin-top:6px;font-size:15px}
+#combo p+p{color:#f5ecd4}
+.foot{margin:20px 0;border-top:1px solid var(--edge);padding-top:18px;font-size:14px}
+dialog{width:min(94%,560px);border:1px solid #658778;border-radius:15px;background:#122825;color:var(--ink);padding:22px;max-height:88svh}
+dialog::backdrop{background:#081210cf}
+dialog h3{margin:14px 0 5px;color:var(--gold);font-size:17px}
+dialog p{margin:8px 0;font-size:15px}
+dialog table{width:100%;table-layout:fixed;font-size:14px}
+dialog td,dialog th{text-align:center;padding:5px 0;font-size:13px;border-radius:5px}
+dialog td{background:#223d38}
+dialog td.done{color:var(--bright);background:#315746}
+#paper a{color:var(--bright)}
+@media(max-width:950px){
+ .columns{grid-template-columns:minmax(0,1fr) 324px;gap:18px}
+ #actions button,.buttons button,#stats,.cue strong{font-size:14px}
+ .cue span{font-size:13px}
+}
+@media(max-width:780px){
+ .columns{display:flex;flex-direction:column;padding-top:8px;gap:12px}
+ .wrap{max-width:580px}
+ header .wrap{grid-template-columns:1fr 1fr;min-height:0;padding:7px 0}
+ header nav{grid-column:1/-1;grid-row:2}
+ header nav a{min-height:38px;font-size:15px}
+ #journal,header a{font-size:13px}
+ .headline{display:block;padding:8px 0 10px}
+ .headline h1{display:none}
+ #jobs{width:100%}
+ #jobs button{font-size:14px;min-height:38px}
+ #stats{margin-bottom:6px;min-height:26px}
+ .tools button,#log,#tip,.cue span{font-size:13px}
+ .cue{margin-top:8px;min-height:23px}
+ #actions,#jobs{gap:4px}
+ #actions button{font-size:14px;min-height:48px}
+ .goal{padding-bottom:10px}
+ #log{min-height:43px;padding:8px 0}
+ aside .row{margin:10px 0 7px}
+ .buttons button{min-height:73px}
+ .buttons canvas{width:36px;height:36px}
+ #result strong{font-size:20px}
+ #result p{font-size:14px}
+ #combo{margin:12px 0}
+}
+@media(max-width:389px){
+ .cue strong,#stats,.buttons button,#jobs button,#actions button,aside span{font-size:12px}
+ .cue span,#best,.row span{font-size:11px}
+ #result{gap:8px}
+ #result button{font-size:13px}
+ .goal strong{font-size:16px}
+ dialog{padding:12px}
+ dialog td,dialog th{font-size:11px}
+}
+aside .row>*,dialog .row>*{flex:0 1 auto}
+dialog .row{position:sticky;top:-1px;background:#122825;padding-bottom:9px;border-bottom:1px solid var(--edge);z-index:1}
+#apply{padding:10px 16px;background:var(--bright);color:#10211f;border-radius:8px}
+#paper a{display:inline-block;padding:4px 0}

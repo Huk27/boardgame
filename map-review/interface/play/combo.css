@@ -93,3 +93,10 @@
 #prize{margin-top:10px;padding:9px 18px;border-radius:8px;background:#14392f;color:#efffc1;border:1px solid var(--bright);font-size:15px}
 @media(prefers-reduced-motion:no-preference){#harvest-report strong,#harvest-report span,#prize{animation:reveal .24s ease-out both}}
 @keyframes reveal{from{transform:translateY(8px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.trails{display:inline-flex;align-items:center;justify-content:center;color:#ffda93;background:#393527;font-size:14px;white-space:nowrap;font-weight:700;border:1px solid #9a8153;border-radius:9px;padding:8px 13px}
+.trails:hover{color:#ffe8bc;border-color:#ffda93}
+.combo-head .trails{margin-left:auto}
+.lake{display:none;margin-top:14px}
+#day:has(nav a[aria-current][href="#fish"]) .lake{display:inline-flex}
+@media(max-width:910px){.trails{font-size:13px;padding:7px 9px}}
+@media(max-width:505px){.intro{flex-wrap:wrap;gap:7px}.intro h1{width:100%;margin-bottom:4px}.intro .try,.intro .trails{margin:0;flex:1;justify-content:center;font-size:12px}.combo-head .trails{margin:0}.lake{font-size:12px}}
