@@ -1,5 +1,6 @@
 "use strict";
 const clips=[
+["겨울 마을","iceline","얼음 구멍 셋, 물고기는 한 마리","눈사람 옆에서 올라온 물고기가 얼음 위를 미끄러져 도망쳤어요. 다음 구멍을 따라 호수를 가로질러요. 마지막엔 손에 잡힌 한 마리를 내가 놓아줄 수 있어요.","민트색 화살표를 따라가기 · 물고기가 고개를 내밀면 빈손으로 C를 누른 채 좌우로 당기기 · 마지막에는 C로 놓아주기",[[0,"얼음 위에서"],[1.98,"물결 옆에 서기"],[3.17,"왼쪽부터 당겨요"],[5.17,"얼음 위로 쏙"],[6.63,"북쪽으로 추격"],[11.07,"두 번째 힘겨루기"],[14.53,"다시 남쪽으로"],[20.15,"빠르게 방향 바꾸기"],[22.3,"세 번째 도약"],[24.05,"내년에도 만나자"],[25.13,"축제의 선물"]],26.63],
 ["겨울 마을","snowball","한 덩이로 55삽, 겨울역 눈 치우기","먼저 왼쪽을 봤다가 금빛 화살표가 두 개 있는 오른쪽으로 굴렸어요. 노라와 켄트가 한 번씩 힘을 보태 55삽을 덜었어요. 혼자 반대로 굴리면 얼마나 치울 수 있을까요?","승강장에서 빈손으로 C를 누른 채 좌우로 조준 · 떼면 출발 · 금빛 원이 줄어드는 동안 C로 이어 밀기",[[0,"눈에 덮인 역"],[0.53,"왼쪽을 보다가"],[0.97,"금빛 둘을 찾아"],[1.73,"손을 떼면 출발"],[2.43,"노라와 영차"],[3.28,"켄트가 한 번 더"],[4.85,"한 번에 55삽"],[5.83,"혼자 반대편으로"],[8.15,"이번에는 21삽"]],9.23],
 ["겨울 마을","whistle","마지막 눈이 걷히고 열차가 왔다","아래 막대에 철길을 덮은 눈의 높이가 보여요. 마지막 일곱 칸을 따라 눈덩이를 굴리면 철길이 드러나요. 이웃과 나란히 서서 멈췄던 기차를 맞이해요.","오른쪽으로 C를 놓고 노라 앞에서 다시 C · 길이 다 열리면 빈손으로 C를 눌러 신호 보내기",[[0,"남은 일곱 칸"],[1.3,"오른쪽으로"],[2,"한 번 더 밀기"],[3.32,"철길이 보인다"],[4.4,"출발 신호"],[8.7,"기관차가 온다"],[10.25,"승강장 앞을 지나는 객차"]],12.17],
 ["주점과 이웃","doortap","아침 일곱 시, 대장간 문 두드리기","한 번 두드리니 안에서 두 번 답해요. 금빛 점이 찍힌 간격을 따라 아래 줄에 내 박자를 채워요. 두 번 맞추면 아홉 시에 여는 대장간에 일찍 들어갈 수 있어요.","X로 한 번 노크 · 이웃의 답을 보고 X로 따라 치기 · 문이 열리면 X로 들어가기",[[0,"열기 전 대장간"],[0.47,"똑"],[1.7,"두 번의 답"],[3.2,"따라 치기"],[5.03,"한 박자 더"],[6.43,"세 번 두드리기"],[8.5,"들어와!"],[11.22,"대장간 안으로"]],12.57],
@@ -64,8 +65,39 @@ const ids=order.map(c=>c[1]);
 const stills='outing family pasture dairy craft gather wood cook harvest fish mine fight'.split(' ');
 const time=t=>t<60?t.toFixed(1)+'초':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const link=(key,name)=>{const a=document.createElement('a');a.href='#'+key;a.textContent=name;return a};
-const latest=['snowball','whistle','doortap','password','captain','shoal','lowboat'];
+const latest=['iceline','snowball','whistle','doortap','password','captain','shoal','lowboat'];
 let selected=-1,slow=false,queuing=false,resumeLoop=true;
+
+const inputBar=$('keys'), keycaps=[...inputBar.querySelectorAll('kbd')];
+let inputFrame=0, cueKey='', previousMask=-1;
+function followKeys(){
+ cancelAnimationFrame(inputFrame);
+ const key=ids[selected], data=window.valleyKeys?.[key];
+ if(!data||!film.currentSrc.endsWith('/'+key+'.mp4')||Math.abs(data[0]/30-film.duration)>.06){
+   inputBar.hidden=true;
+   return;
+ }
+ const tick=Math.floor(film.currentTime*60+.001);
+ let mask=0;
+ for(let i=0;i<data[1].length;i++){
+   const [t,bits]=data[1][i];
+   if(t>tick)break;
+   if(data[1][i+1]?.[0]>tick||i===data[1].length-1)mask|=bits;
+   // A one-tick tap is too brief to see in 30 fps footage.
+   if(tick-t<8)mask|=bits&48;
+ }
+ if(key!==cueKey||mask!==previousMask){
+   keycaps.forEach((el,i)=>el.classList.toggle('down',!!(mask&(1<<i))));
+   previousMask=mask;
+   cueKey=key;
+ }
+ let label='';
+ for(const [at,text] of order[selected][5])if(film.currentTime>=at)label=text;
+ if($('scene').textContent!==label)$('scene').textContent=label;
+ inputBar.hidden=false;
+ if(!film.paused&&!film.ended)inputFrame=requestAnimationFrame(followKeys);
+}
+for(const event of ['loadedmetadata','playing','pause','seeked','ended','ratechange'])film.addEventListener(event,followKeys);
 function playlist(on){
  if(on&&!queuing)resumeLoop=film.loop;
  if(queuing&&!on)film.loop=resumeLoop;
@@ -132,6 +164,8 @@ function loadClip(){
   '물가와 밭':'대나무 낚싯대를 들고 폭포 앞에서 시작했습니다. 입질까지 기다리는 시간에만 보너스가 붙습니다.'
  };
  const notes={
+  iceline:'겨울 8일, 연습용으로 관중이 없는 호수에 먼저 도착했어요. 그림자가 이미 헤엄치는 장면에서 시작합니다. 이동부터 세 번의 힘겨루기와 방류까지 자르지 않고 녹화했어요.',
+
   snowball:'겨울 9일 눈 덮인 역에 노라와 켄트가 나와 있는 장면을 준비했어요. 농부가 굴린 방향과 이웃에게 신호를 보낸 순간에 따라 지나간 거리가 달라져요.',
   whistle:'역 앞에 눈이 일곱 칸 남은 연습 장면이에요. 마지막 눈을 밀고 농부가 직접 출발 신호를 보냅니다. 기차가 오는 동안 재생 속도는 그대로예요.',
 
@@ -164,6 +198,7 @@ function loadClip(){
   return b;
  }));
  document.title=title+' · 농장의 하루';
+ inputBar.hidden=true;
  film.setAttribute('aria-label',title);film.poster='days/'+key+'.jpg';
  const file='days/'+key+'.mp4';
  if(film.getAttribute('src')===file && !film.error)film.currentTime=0;

@@ -8,8 +8,9 @@
 <meta name="theme-color" content="#111e22">
 <title>플레이 영상 · 농장의 하루</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="days/film.css?v=railball1">
-<script defer src="days/film.js?v=railball1"></script>
+<link rel="stylesheet" href="days/film.css?v=icepull1">
+<script defer src="days/keys.js?v=icepull1"></script>
+<script defer src="days/film.js?v=icepull1"></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -22,6 +23,11 @@
 <div class="layout">
 <section class="viewer">
 <video id="film" playsinline controls muted loop preload="metadata" width="1280" height="720" aria-describedby="desc"></video>
+<div id="keys" hidden aria-label="녹화 당시의 게임 입력">
+ <span>누른 키</span>
+ <div class="buttons" aria-hidden="true"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd><kbd>X</kbd><kbd>C</kbd></div>
+ <span id="scene"></span>
+</div>
 <div class="bar">
 <button id="restart" type="button">↺ 처음부터</button><button id="slow" aria-pressed="false" type="button">0.5배속</button>
 <button id="loop" aria-pressed="true" type="button">반복</button>
@@ -34,6 +40,6 @@
 </section>
 <aside><div class="row"><h2 id="category"></h2><span id="counter"></span></div><div id="list"></div></aside>
 </div>
-<footer>시험용 농장과 장비로 각 상황을 준비했습니다. 대화와 동작, 판정은 게임 화면에서 녹화했습니다. <a href="archive.html">지난 작업 보기 ↗</a></footer>
+<footer>시험용 농장과 장비로 각 상황을 준비했습니다. 대화와 동작, 판정은 게임 화면에서 녹화했습니다. 키 표시가 있는 영상에서는 짧게 누른 X와 C도 약 0.13초 동안 켜집니다. <a href="archive.html">지난 작업 보기 ↗</a></footer>
 </main>
 </body></html>
