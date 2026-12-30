@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>반월정원 · 플레이</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#09121d;color:#fff3ce;font:16px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
+body{display:grid;place-items:center;overflow:hidden}
+canvas{display:block;width:min(100vw,177.77778vh);height:min(56.25vw,100vh);outline:none;image-rendering:pixelated;touch-action:none}
+#splash{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#0b1624ec;gap:10px;text-align:center;padding:10px;word-break:keep-all}
+#splash[hidden]{display:none}
+progress{width:min(46vw,275px);height:8px;accent-color:#8ce3c9}
+button{color:#98f4df;font:inherit;cursor:pointer;background:none;border:1px solid #536e75;border-radius:8px;padding:6px 12px}
+</style>
+</head>
+<body>
+<canvas id="canvas" width="640" height="360" tabindex="0" aria-label="반월정원 게임 화면"></canvas>
+<div id="splash" role="status"><b id="notice">정원을 여는 중…</b><progress></progress><button hidden onclick="location.reload()">다시 불러오기</button></div>
+<script src="garden.js"></script>
+<script>
+const stage=Number(new URLSearchParams(location.search).get('arena'))||0;
+const canvas=document.querySelector('canvas'),note=document.querySelector('#notice'),bar=document.querySelector('progress');
+const fail=e=>{console.error(e);note.textContent='게임을 열지 못했어요. 최신 브라우저에서 WebGL 2를 켜고 다시 시도해 주세요.';bar.hidden=true;document.querySelector('button').hidden=false};
+const ready=()=>{document.querySelector('#splash').hidden=true;canvas.focus();document.body.dataset.ready='1'};
+const args=['--audio-driver','Dummy','--',String(stage)];
+if(matchMedia('(pointer:coarse)').matches)args.push('touch');
+try{
+ if(!window.DecompressionStream||!window.WebAssembly||!window.WebGL2RenderingContext)throw Error('unsupported');
+ const engine=new Engine({canvas,canvasResizePolicy:0,executable:'garden',args,persistentPaths:[],fileSizes:{'garden.wasm':10020000,'garden.pck':83000},onProgress(now,all){
+   if(all>0){bar.max=all;bar.value=now;if(now>=all)note.textContent='전장 준비 중…'}
+ },onPrint(line){if(line.includes('GARDEN READY'))ready();console.log(line)}});
+ engine.startGame().then(()=>{if(!document.body.dataset.ready)ready()}).catch(fail);
+}catch(error){fail(error)}
+</script>
+</body>
+</html>
