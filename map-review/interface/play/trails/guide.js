@@ -166,7 +166,14 @@ $('#watch').onclick=()=>{
  reel.muted=true;
  reel.play().catch(()=>{if(!reel.hidden)endReel()})
 };
-$('#endReel').onclick=endReel;
+$('#endReel').onclick=()=>{
+ endReel();
+ const address=new URL(location.href);
+ if(address.searchParams.has('watch')){
+  address.searchParams.delete('watch');
+  history.replaceState(null,'',address);
+ }
+};
 function standStill(){
  show(0);
  const caption={
@@ -302,5 +309,9 @@ window.addEventListener('keydown',e=>{
  }
  if(['ArrowRight','ArrowLeft'].includes(e.key)){move(e.key==='ArrowRight'?1:-1);e.preventDefault()}
 });
-window.addEventListener('hashchange',open);
-open();
+function openLink(){
+ open();
+ if(new URLSearchParams(location.search).has('watch')&&combat.includes(key))$('#watch').click();
+}
+window.addEventListener('hashchange',openLink);
+openLink();

@@ -166,8 +166,10 @@ const clips=[
 ["광산과 전투","furnace","보스 · 불길 사이로","돌진과 넓은 공격을 피한 뒤 파고들어요. 바닥에 남는 불길과 뒤따르는 파동까지 이어지는 한 판이에요.","구르기 · 방향 조절 · 반격",[[0,"첫 대치"],[3,"돌진 이후"],[6.5,"불길과 파동"],[9.1,"결착"]],12.27]
 ];
 const $=id=>document.getElementById(id), film=$('film');
-const groups=[...new Set(clips.map(c=>c[0]))];
-const order=groups.flatMap(g=>clips.filter(c=>c[0]===g));
+const categoryByKey=new Map(shelves.flatMap(([,name,keys])=>keys.split(' ').map(key=>[key,name])));
+const topic=c=>categoryByKey.get(c[1])||c[0];
+const groups=[...new Set(clips.map(topic))];
+const order=groups.flatMap(g=>clips.filter(c=>topic(c)===g));
 const ids=order.map(c=>c[1]);
 const stills='outing family pasture dairy craft gather wood cook harvest fish mine fight'.split(' ');
 const time=t=>t<60?t.toFixed(1)+'초':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
@@ -175,6 +177,9 @@ const link=(key,name)=>{const a=document.createElement('a');a.href='#'+key;a.tex
 const latest=['guardrows','guardcorn','guardpair','guildfee','guildwait','guildspace','guildmail','smithbox','smithlater'];
 let selected=-1,slow=false,queuing=false,resumeLoop=true;
 
+// 목차도 위의 실제 영상 목록과 최신 순서를 읽는다.
+if(film){
+$('groups').onchange=()=>location.hash=$('groups').value;
 const inputBar=$('keys'), keycaps=[...inputBar.querySelectorAll('kbd')];
 let inputFrame=0, cueKey='', previousMask=-1;
 function followKeys(){
@@ -245,17 +250,16 @@ function loadClip(){
  selected=i<0?0:i;
  const explicit=queuing;
  playlist(listStart||(queuing&&i>=0&&latest.includes(ids[i])));
- const [group,key,title,desc,how,chapters]=order[selected];
- const groupClips=order.filter(c=>c[0]===group);
+ const [original,key,title,desc,how,chapters]=order[selected];
+ const group=topic(order[selected]);
+ const groupClips=order.filter(c=>topic(c)===group);
  const next=order[(selected+1)%order.length];
  $('groups').replaceChildren(...groups.map(g=>{
-   const a=link(order.find(c=>c[0]===g)[1],g);
-   if(g===group)a.setAttribute('aria-current','page');
-   return a;
+   return new Option(g+' · '+order.filter(c=>topic(c)===g).length+'편',order.find(c=>topic(c)===g)[1],g===group,g===group);
  }));
  $('list').replaceChildren(...groupClips.map(([,id,caption,,,,duration],j)=>{
    const a=link(id,'');
-   const img=new Image();img.src='days/'+id+'.jpg';img.alt='';img.width=1280;img.height=720;
+   const img=new Image();img.loading="lazy";img.decoding="async";img.src='days/'+id+'.jpg';img.alt='';img.width=1280;img.height=720;
    const text=document.createElement('b');text.textContent=caption;
    const num=document.createElement('small');num.textContent=(id===key?'선택한 영상':String(j+1).padStart(2,'0'))+'  ·  '+duration.toFixed(1)+'초';
    text.append(num);a.append(img,text);
@@ -418,7 +422,7 @@ function loadClip(){
   savegrill:'이웃이 모닥불 앞에 앉은 상태에서 시작했습니다. 이미 뒤집은 음식은 다시 뒤집을 수 없습니다.',
   fond:'시험 농장에서 실제로 잠들고 다음 날 주점으로 이동해 앞 영상에서 얻은 보상을 받았습니다.'
  };
- $('detail').textContent=notes[key]||details[group]||'';
+ $('detail').textContent=notes[key]||details[original]||'';
  $('chapters').replaceChildren(...chapters.map(([at,label])=>{
   const b=document.createElement('button'),t=document.createElement('span');
   t.textContent=time(at);b.append(t,label);b.dataset.at=at;
@@ -452,9 +456,10 @@ $('link').onclick=async()=>{
 };
 window.addEventListener('hashchange',loadClip);
 window.addEventListener('keydown',e=>{
- if(e.target===film||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ if(e.target.matches('input,select,textarea')||e.target===film||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
    e.preventDefault();location.hash=ids[(selected+(e.key==='ArrowRight'?1:-1)+order.length)%order.length]
  }
 });
 loadClip();
+}

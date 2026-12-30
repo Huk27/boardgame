@@ -52,10 +52,24 @@ function populate(){
   }
 }
 groups.forEach((s,i)=>$('#which-group').add(new Option(s+' · '+sheets.filter(a=>a.group===i).length,i)));
-$('#which-group').onchange=()=>{populate();drawer.scrollTop=0};
+const drawingsKey=new URLSearchParams(location.search).get('art');
+function drawingsLink(value){
+ const dest=new URL(location.href);
+ if(value===null)dest.searchParams.delete('art');else dest.searchParams.set('art',value);
+ history.replaceState(null,'',dest);
+}
+$('#which-group').onchange=()=>{
+ populate();drawer.scrollTop=0;
+ drawingsLink($('#which-group').value);
+};
+collection.addEventListener('close',()=>drawingsLink(null));
 $('#collection-open').onclick=()=>{collection.showModal();populate()};
 $('#background').onclick=()=>{
   const dark=drawer.classList.toggle('dark');
   $('#background').setAttribute('aria-pressed',String(dark));
 };
 window.addEventListener('resize',()=>{if(collection.open)populate()});
+if(groups.some((name,i)=>String(i)===drawingsKey)){
+ $('#which-group').value=drawingsKey;
+ $('#collection-open').click();
+}
