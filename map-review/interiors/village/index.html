@@ -79,11 +79,24 @@ dialog::backdrop{background:#010808df}.zoomhead{padding:12px 16px;gap:12px}
  #zoom .modes{gap:6px;padding:10px 4px}.zoomhead{padding:10px 12px}.zoomhead strong{font-size:14px}#zoom .group button{padding:0 9px}h1{font-size:21px}
 }
 @media(max-width:389px){.header nav span{display:none}.header{gap:6px}.group button,.tool,#zoom .group button{font-size:12px;padding:0 7px}.tool svg{display:none}.tools{gap:3px}.more span{font-size:11px}h2{font-size:16px}}
+.tools{justify-content:flex-start}.tools .modes{margin-left:auto}
+.details{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 15px}
+.details button{padding:7px 11px;color:var(--sub);border:1px solid #40564e;border-radius:8px;font-size:13px}
+.details button[aria-pressed=true]{background:#254133;color:var(--accent);border-color:#80a76b}
+.thumbs button{grid-template-columns:minmax(0,1fr)}.sample{height:100%}
+@media(max-width:575px){
+ .tools{justify-content:space-between;row-gap:8px}
+ .tools .modes{margin-left:0}
+ .tools .versions{width:100%}.versions button{flex:1}
+ .menu,.close,.group button,.paging button{min-height:35px}
+ .tool{height:40px}.details button{padding:7px 9px;font-size:12px}
+}
+@media(max-width:370px){#zoom .group button{padding:0 6px}.group button{padding:0 10px}}
 </style></head>
 <body>
 <header><div class="header">
 <a class="brand" href="../"><svg width="34" height="28" viewBox="0 0 17 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffda88" d="M11 0h3v1h1v3h-1v1h-3V4h-1V1h1z"/><path fill="#6eb69d" d="M0 9h2V7h2V5h2V3h2v2h2v2h2V6h2v2h2v2h1v3H0z"/><path fill="#c6ee97" d="M0 11h3V9h3V8h3v1h3v2h5v2H0z"/><path fill="#f9e6b2" d="M8 8h2v2H8v1H6v1h3v1h2v1H5v-1H3v-2h2v-1h3z"/></svg>마을 실내 24곳</a>
-<nav><a href="../../">봄 지도 검토실</a><a href="../"><span>앞서 본 </span>세 집</a><a href="../revision/">소품 <span>수정 </span>전후</a></nav>
+<nav><a href="../../">봄 지도 검토실</a><a href="../"><span>앞서 본 </span>세 집</a><a href="../revision/">창문·시계<span> 비교</span></a></nav>
 </div></header>
 <main>
 <aside aria-label="장소 목록"></aside>
@@ -95,23 +108,25 @@ dialog::backdrop{background:#010808df}.zoomhead{padding:12px 16px;gap:12px}
 <button id="next" aria-label="다음 장소"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 4 6 6-6 6"/></svg></button>
 </div></div>
 <div class="tools">
-<div class="group" role="group" aria-label="표시할 모습"><button data-time="before">현재</button><button data-time="day">낮 시안</button><button data-time="dusk">저녁 시안</button></div>
+<div class="group versions" role="group" aria-label="표시할 모습"><button data-version="before">게임 원본</button><button data-version="old">이전 시안</button><button data-version="new">수정안</button></div>
+<div class="group time" role="group" aria-label="시안 시간대"><button data-time="day">낮</button><button data-time="dusk">저녁</button></div>
 <div class="modes">
 <button class="tool" id="compare" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 0v16M6 3H1v10h5M10 3h5v10h-5"/></svg>비교</button>
 <button class="tool" id="expand"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l5 5M4 6.5h5M6.5 4v5"/></svg>확대</button>
 </div></div>
-<div class="frame"><div class="picture"><img class="base" alt=""><img class="draft" alt=""><div class="handle" hidden><span>↔</span></div><input type="range" min="0" max="100" value="50" aria-label="현재 모습과 시안의 경계" hidden></div></div>
+<div class="frame"><div class="picture"><img class="base" alt=""><img class="draft" alt=""><div class="handle" hidden><span>↔</span></div><input type="range" min="0" max="100" value="50" aria-label="두 그림의 경계" hidden></div></div>
 <p id="hint" hidden></p><p id="about"></p>
-<div class="more"><h2>가까이 보기</h2><span>같은 위치와 배율로 비교합니다</span></div>
-<div class="thumbs"><button data-detail="before"><span>현재</span><span class="sample"></span></button><button data-detail="new"><span>낮 시안</span><span class="sample"></span></button></div>
+<div class="more"><h2>소품별 비교</h2><span>눌러서 4배로 보기</span></div>
+<div class="details" role="group" aria-label="비교할 소품"></div>
+<div class="thumbs"><button data-detail="old"><span>이전 시안</span><span class="sample"></span></button><button data-detail="new"><span>수정안</span><span class="sample"></span></button></div>
 <footer>게임에 적용하기 전의 검토용 시안입니다. 저녁 조명은 별도로 렌더링했습니다.</footer>
 </article>
 </main>
 <dialog id="roomList" aria-label="장소 선택"><div class="zoomhead"><strong>장소 선택</strong><button class="close">닫기 ✕</button></div></dialog>
 <dialog id="zoom" aria-label="크게 보기"><div class="zoomhead"><strong></strong><button class="close">닫기 ✕</button></div>
 <div id="viewport"><img id="large" alt=""></div>
-<div class="modes"><div class="group" role="group" aria-label="확대할 모습"><button data-pic="before">현재</button><button data-pic="day">낮</button><button data-pic="dusk">저녁</button></div>
+<div class="modes"><div class="group" role="group" aria-label="확대할 모습"><button data-pic="before">원본</button><button data-pic="old">이전</button><button data-pic="new">수정</button></div>
 <div class="group" role="group" aria-label="배율"><button data-scale="1">1×</button><button data-scale="2">2×</button><button data-scale="3">3×</button><button data-scale="4">4×</button></div></div></dialog>
-<script src="rooms.js"></script>
-<script src="viewer.js"></script>
+<script src="rooms.js?v=2"></script>
+<script src="viewer.js?v=2"></script>
 </body></html>
