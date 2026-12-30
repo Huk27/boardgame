@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101a1a">
+<title>마을 실내 24곳 · 봄 지도 검토실</title>
+<style>
+:root{color-scheme:dark;--bg:#101a1a;--ink:#f5f3e8;--sub:#b3c3bb;--line:#32423e;--accent:#c6ee97;--panel:#1d2e2a;--black:#050304;font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all}body:has(dialog[open]){overflow:hidden}
+button,a{font:inherit;font-size:14px;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;padding:0;font-weight:650}
+button:hover,a:hover{color:var(--accent)}button:focus-visible,a:focus-visible,.picture:has(input:focus-visible){outline:3px solid #ffdc94;outline-offset:2px}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line)}
+main,.header{width:min(1192px,100% - 76px);margin:auto}
+.header,.brand,.group,.flex,.paging,.modes,.tools,.zoomhead,.row,.more,.thumbs{display:flex;align-items:center}
+.header,.flex,.tools,.zoomhead,.more{justify-content:space-between}
+.header{min-height:68px;gap:16px}.brand{font-size:19px;letter-spacing:-.7px;font-weight:800;gap:11px}
+.header nav{display:flex;gap:24px;color:var(--sub)}.header nav a{font-size:14px}
+main{display:grid;grid-template-columns:237px minmax(0,1fr);gap:36px;align-items:start;padding-top:26px}
+aside{position:sticky;top:16px;min-width:0}
+.list{max-height:calc(100dvh - 116px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#39534a transparent;padding:3px 10px 4px 3px}
+details{border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:5px}
+summary{font-size:15px;font-weight:700;padding:12px 0;cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:'';width:6px;height:6px;transform:rotate(45deg);border-right:2px solid #879a91;border-bottom:2px solid #879a91;margin:0 6px 3px auto}
+details[open] summary::after{transform:rotate(225deg);margin-top:5px}summary small{font:12px ui-monospace,monospace;color:#a1b5ac}
+.row{padding:7px 9px;gap:10px;border-radius:8px;margin:3px 0;font-size:14px;color:var(--sub);line-height:1.4}
+.row:hover{background:#192826}.row[aria-current]{background:#263c32;color:var(--accent)}
+.row .cut{height:34px;width:48px;border-radius:5px;background:#0d1518;flex-shrink:0}
+.cut{display:block;position:relative;overflow:hidden}
+img{display:block;image-rendering:pixelated;user-select:none;pointer-events:none;max-width:none}.cut img{position:absolute}
+article{min-width:0;padding-bottom:28px}.flex{gap:12px}
+h1{font-size:clamp(22px,2.3vw,31px);line-height:1.25;letter-spacing:-1.2px;margin:0}
+.paging{gap:6px}.paging span{font:14px ui-monospace,monospace;color:#8ba297;margin-right:8px;white-space:nowrap}
+.paging b{color:var(--accent)}.paging button,.tool,.close,.menu{display:flex;gap:6px;align-items:center;justify-content:center;padding:0 14px;height:38px;border:1px solid #41564f;border-radius:8px;white-space:nowrap}
+.paging button{width:36px;height:36px;padding:0}
+.tool:hover,.close:hover,.menu:hover,.paging button:hover{background:#22372f}
+.tools{margin:19px 0 12px;gap:8px;flex-wrap:wrap}.modes{gap:7px}.group{background:#21312e;border-radius:10px;padding:4px;gap:3px}
+.group button{color:var(--sub);height:31px;padding:0 15px;border-radius:7px;white-space:nowrap}
+.group button:hover{color:var(--accent)}.group [aria-pressed=true],.group [aria-pressed=true]:hover{background:var(--accent);color:#183324}
+.tool[aria-pressed=true]{background:#20372d;color:var(--accent);border-color:var(--accent)}
+.frame,.sample{background:var(--black);border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.frame{padding:10px;min-height:min(430px,50vh);border:1px solid #32423e}
+.picture{position:relative;isolation:isolate;--at:50%;max-width:100%;overflow:hidden}
+.picture img{width:100%;height:100%;position:absolute;inset:0}
+.picture.split .draft{clip-path:inset(0 0 0 var(--at))}
+.handle{position:absolute;inset:0 auto 0 var(--at);width:2px;transform:translateX(-1px);background:#fffce9;pointer-events:none}
+.handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;display:grid;place-items:center;font-size:21px;color:#162724;background:#fffce9;border-radius:50%}
+input{position:absolute;appearance:none;margin:0;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#about{font-size:15px;color:#d0dbd3;line-height:1.65;margin:13px 0 0}
+#hint{font-size:13px;color:var(--accent);margin:11px 0 0}
+.more{border-top:1px solid var(--line);margin:20px 0 12px;padding-top:18px;gap:10px}
+h2{font-size:18px;margin:0;letter-spacing:-.6px}.more span,footer{font-size:13px;color:#a9bcb0}
+.thumbs{gap:16px}.thumbs button{flex:1;display:grid;text-align:left;gap:8px;color:var(--sub);min-width:0}
+.thumbs button:last-child{color:var(--accent)}.sample{background:#0c1414;border-radius:8px;min-height:100px;padding:8px;border:1px solid #253631}
+.thumbs button:hover .sample{border-color:var(--accent)}
+footer{margin-top:24px;line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
+dialog{background:var(--bg);padding:0;color:var(--ink);border:1px solid #41574e;border-radius:12px;max-width:min(98vw,2200px);max-height:96dvh}
+dialog::backdrop{background:#010808df}.zoomhead{padding:12px 16px;gap:12px}
+#roomList{width:min(375px,96vw)}#roomList .list{padding:0 16px 10px;max-height:calc(90dvh - 70px)}
+#zoom{width:max-content}#viewport{max-height:calc(94dvh - 136px);overflow:auto;background:var(--black);overscroll-behavior:contain}
+#large{margin:auto}#zoom .modes{justify-content:center;padding:12px;gap:12px}
+.mobile{display:none}
+@media(max-width:1000px){
+ main,.header{width:calc(100% - 40px)}main{grid-template-columns:196px minmax(0,1fr);gap:18px}.row{font-size:13px;gap:7px;padding:6px}.tool{padding:0 11px}.group button{padding:0 11px}
+}
+@media(max-width:820px){
+ main{display:block;padding-top:20px}aside{display:none}.mobile{display:flex}.menu{height:36px;margin-bottom:16px;width:100%;justify-content:space-between;color:var(--accent)}
+ .frame{min-height:unset;padding:4px}.header nav{gap:13px}.header nav a{font-size:13px}.brand{font-size:17px;gap:7px}
+ .header{min-height:60px}.list{max-height:none}
+}
+@media(max-width:630px){
+ main,.header{width:calc(100% - 28px)}.header nav a:first-child{display:none}.brand{font-size:16px}
+ .flex{gap:8px}.paging span{display:none}.paging{gap:4px}.paging button{width:31px;height:32px}
+ .tools{margin:14px 0 11px;gap:5px}.modes{gap:5px}.group{padding:3px;gap:2px}.group button,.tool{font-size:13px;padding:0 10px}.tool{height:36px}
+ .thumbs{gap:9px}.sample{padding:4px 0;min-height:0}.more span{font-size:12px}#about{font-size:14px}.more{margin-top:16px}
+ #zoom .modes{gap:6px;padding:10px 4px}.zoomhead{padding:10px 12px}.zoomhead strong{font-size:14px}#zoom .group button{padding:0 9px}h1{font-size:21px}
+}
+@media(max-width:389px){.header nav span{display:none}.header{gap:6px}.group button,.tool,#zoom .group button{font-size:12px;padding:0 7px}.tool svg{display:none}.tools{gap:3px}.more span{font-size:11px}h2{font-size:16px}}
+</style></head>
+<body>
+<header><div class="header">
+<a class="brand" href="../"><svg width="34" height="28" viewBox="0 0 17 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffda88" d="M11 0h3v1h1v3h-1v1h-3V4h-1V1h1z"/><path fill="#6eb69d" d="M0 9h2V7h2V5h2V3h2v2h2v2h2V6h2v2h2v2h1v3H0z"/><path fill="#c6ee97" d="M0 11h3V9h3V8h3v1h3v2h5v2H0z"/><path fill="#f9e6b2" d="M8 8h2v2H8v1H6v1h3v1h2v1H5v-1H3v-2h2v-1h3z"/></svg>마을 실내 24곳</a>
+<nav><a href="../../">봄 지도 검토실</a><a href="../"><span>앞서 본 </span>세 집</a><a href="../revision/">소품 <span>수정 </span>전후</a></nav>
+</div></header>
+<main>
+<aside aria-label="장소 목록"></aside>
+<article>
+<button class="menu mobile" aria-haspopup="dialog"><span>장소 선택</span><span>전체 목록 ☰</span></button>
+<div class="flex"><h1 aria-live="polite"></h1><div class="paging">
+<span><b></b> / 24</span>
+<button id="prev" aria-label="이전 장소"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 4-6 6 6 6"/></svg></button>
+<button id="next" aria-label="다음 장소"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 4 6 6-6 6"/></svg></button>
+</div></div>
+<div class="tools">
+<div class="group" role="group" aria-label="표시할 모습"><button data-time="before">현재</button><button data-time="day">낮 시안</button><button data-time="dusk">저녁 시안</button></div>
+<div class="modes">
+<button class="tool" id="compare" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 0v16M6 3H1v10h5M10 3h5v10h-5"/></svg>비교</button>
+<button class="tool" id="expand"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l5 5M4 6.5h5M6.5 4v5"/></svg>확대</button>
+</div></div>
+<div class="frame"><div class="picture"><img class="base" alt=""><img class="draft" alt=""><div class="handle" hidden><span>↔</span></div><input type="range" min="0" max="100" value="50" aria-label="현재 모습과 시안의 경계" hidden></div></div>
+<p id="hint" hidden></p><p id="about"></p>
+<div class="more"><h2>가까이 보기</h2><span>같은 위치와 배율로 비교합니다</span></div>
+<div class="thumbs"><button data-detail="before"><span>현재</span><span class="sample"></span></button><button data-detail="new"><span>낮 시안</span><span class="sample"></span></button></div>
+<footer>게임에 적용하기 전의 검토용 시안입니다. 저녁 조명은 별도로 렌더링했습니다.</footer>
+</article>
+</main>
+<dialog id="roomList" aria-label="장소 선택"><div class="zoomhead"><strong>장소 선택</strong><button class="close">닫기 ✕</button></div></dialog>
+<dialog id="zoom" aria-label="크게 보기"><div class="zoomhead"><strong></strong><button class="close">닫기 ✕</button></div>
+<div id="viewport"><img id="large" alt=""></div>
+<div class="modes"><div class="group" role="group" aria-label="확대할 모습"><button data-pic="before">현재</button><button data-pic="day">낮</button><button data-pic="dusk">저녁</button></div>
+<div class="group" role="group" aria-label="배율"><button data-scale="1">1×</button><button data-scale="2">2×</button><button data-scale="3">3×</button><button data-scale="4">4×</button></div></div></dialog>
+<script src="rooms.js"></script>
+<script src="viewer.js"></script>
+</body></html>
