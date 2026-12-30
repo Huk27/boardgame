@@ -1,0 +1,45 @@
+:root{color-scheme:dark;--gold:#ffdc92;--white:#faf3df;--mint:#9ee6c6;--light:#b2c8c3;--border:#324b4d;--paper:#182a2e;--base:#101c20}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{font:16px/1.52 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--base);color:var(--white);word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}button,a{touch-action:manipulation}
+button{font:inherit;border:0;color:inherit;padding:0;background:none;cursor:pointer}
+a:hover,button:hover{color:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1464px;width:94%;margin:auto}
+header{border-bottom:1px solid var(--border);background:#132329}
+header .wrap,.brand,.top,.heading,nav,.bar,.end,.row,footer,#chapters{display:flex;align-items:center}
+header .wrap,.heading,.row,.end,footer{justify-content:space-between}
+header .wrap{height:64px}.brand{gap:12px;font-size:21px;font-weight:800;letter-spacing:-.055em}
+.top{gap:26px;color:var(--light);font-size:14px;font-weight:650}
+.heading{margin:26px 0 16px;gap:12px}
+h1{font-size:29px;letter-spacing:-.05em}h1 span{color:var(--mint);font-weight:550;font-size:18px;margin-left:4px}
+.heading p,footer{font-size:14px;color:var(--light)}
+nav{gap:7px;flex-wrap:wrap;margin-bottom:21px}
+nav a{font-size:15px;font-weight:650;padding:9px 16px;border:1px solid var(--border);border-radius:8px;color:#cfdfdb}
+nav a[aria-current]{background:var(--mint);color:#14312b;border-color:var(--mint)}
+.layout{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) clamp(314px,27vw,380px);gap:25px}
+.viewer,aside{min-width:0}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05090b;box-shadow:0 0 0 1px #476460;border-radius:11px;object-fit:contain}
+.bar{gap:7px;margin:13px 0 22px}
+.bar button,#chapters button{font-size:14px;font-weight:600;border:1px solid var(--border);padding:8px 13px;border-radius:7px;background:var(--paper)}
+#link{margin-left:auto}button[aria-pressed=true],#chapters .on{color:var(--mint);border-color:#6aa88f;background:#1a3935}
+.info small{font-weight:700;color:var(--mint);letter-spacing:.04em}
+.info h2{font-size:27px;margin:3px 0 8px;letter-spacing:-.045em}
+#desc{color:#e0e8e1;font-size:17px;line-height:1.75;max-width:51em}
+#how{color:var(--gold);display:block;margin:10px 0 0;font-size:15px}
+#chapters{gap:7px;flex-wrap:wrap;margin-top:18px}
+#chapters span{color:var(--light);font-size:12px;margin-right:7px;font-variant-numeric:tabular-nums}
+#detail{font-size:14px;color:var(--light);margin-top:13px}
+.end{border-top:1px solid var(--border);padding:15px 0;margin-top:16px;font-size:15px;font-weight:600;color:var(--mint);gap:12px}
+#next{margin-left:auto;text-align:right}
+aside{background:#15262a;padding:0 10px 10px;border:1px solid var(--border);border-radius:12px}
+.row{padding:16px 9px 14px}.row h2{font-size:18px;letter-spacing:-.03em}#counter{font-size:14px;color:var(--mint)}
+#list{display:grid;gap:6px}
+#list a{display:flex;gap:13px;align-items:center;border-radius:8px;padding:9px;border:1px solid transparent;line-height:1.4}
+#list a[aria-current]{border-color:#649582;background:#20423d;color:var(--mint)}
+#list a:hover{background:#243b40}
+#list img{width:41%;height:auto;aspect-ratio:16/9;border-radius:5px;object-fit:cover}
+#list b{font-size:15px;letter-spacing:-.025em}#list small{font-size:12px;display:block;color:var(--light);margin-top:6px;font-weight:450}
+footer{border-top:1px solid var(--border);padding:22px 0 36px;margin-top:32px;gap:16px}footer a{white-space:nowrap}
+@media(max-width:920px){.layout{grid-template-columns:1fr;gap:9px}.wrap{width:92%}#list{grid-template-columns:1fr 1fr}.heading{margin-top:16px}.heading p{font-size:12px}nav{gap:6px}nav a{padding:8px 13px}.bar{margin-bottom:16px}}
+@media(max-width:615px){header .wrap{height:52px}.brand{font-size:17px;gap:7px}.brand svg{width:26px}.top{font-size:12px;gap:12px}.heading{display:block;margin:14px 0 12px}h1{font-size:22px}h1 span{font-size:15px}.heading p{margin-top:3px}nav{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:14px;gap:5px}nav a{padding:10px 1px;text-align:center;font-size:clamp(11px,3.4vw,14px)}.bar{gap:5px;margin-top:10px}.bar button,#chapters button{padding:9px 8px;font-size:12px}.info h2{font-size:22px}#desc{font-size:15px}#how,.end{font-size:14px}#detail,footer{font-size:12px}#list{grid-template-columns:1fr}footer{align-items:start;flex-direction:column}video{border-radius:7px}#chapters{gap:5px}#list img{width:38%}aside{padding:0 7px 7px}}

@@ -24,16 +24,8 @@ const pages={
   [3,'껍질이 열렸어요','집게가 빗나가서 바위 아래 맨몸이 드러났어요. 지금이 다가갈 때예요.','파고들어 베기',54,48],
   [4,'빈틈에 한 방','같은 검으로 껍질 아래를 맞혔어요. 반격을 놓쳤다면 다음에 열릴 때 다시 노려 보세요.','처음으로',51,48]
  ],'duel'],
- neighbor:['주민 교류','카르멘의 수프에 이름을 붙여 주세요','오늘 인사를 나눈 뒤 빈손으로 한 번 더 말을 걸어 보세요. 질문을 건네는 주민은 여덟 명이에요.',[
-  [1,'주점에서 만나기','카르멘이 새 수프를 만들었어요. 메뉴판에 뭐라고 쓸지 같이 정해 봐요.','말 걸기',48,52],
-  [2,'이름 짓기','어떤 이름이 더 맛있게 들리나요? 그림 속 대답을 눌러 보세요.','두 그릇째',43,67],
-  [3,'메뉴판에 적기','카르멘이 ‘두 그릇째’를 메뉴판에 적기로 했어요. 손님들은 뭐라고 할까요?','다음 날 만나기',48,74]
- ],'fond'],
- fond:['호감도','어제 한 말이 오늘의 이야기가 돼요','어느 답을 골라도 똑같이 가까워져요. 다음 날을 놓쳐도 나중에 다시 얘기할 수 있어요.',[
-  [1,'이웃 수첩','카르멘의 하트가 하나예요. 이웃 탭에 ‘그때 이야기 듣기’가 보이면 인사 후 한 번 더 말을 걸어요.','뒷이야기 듣기',72,40],
-  [2,'다시 만난 날','‘두 그릇째’라는 이름 덕분에 손님들이 두 그릇씩 먹고 갔대요.','하트 확인하기',45,74],
-  [3,'하트가 둘','이야기를 마치고 호감도가 조금 올라 두 번째 하트가 찼어요. 선물은 쓰지 않았어요.','데이트 보기',74,53]
- ],'outing'],
+ neighbor:['접시 받기'],
+ fond:['다음 날'],
  outing:['연애','두 사람의 산책길','사귀거나 약혼한 사이에 하루 한 번, 상대가 야외에서 한가할 때 산책을 제안할 수 있어요.',[
   [1,'해변에서 만나기','애비게일과 인사를 나눴어요. 한 번 더 말을 걸어 둘이 시간을 보내 볼까요?','데이트 제안하기',48,51],
   [2,'함께 걷기','같이 걷거나 이 자리에서 쉴 수 있어요. 애비게일과 어떻게 시간을 보낼까요?','걷기',49,68],
@@ -106,12 +98,9 @@ const pathRows=[pages.craft[3][0],
  [6,'나무 길 잇기','외양간 앞에 놓인 나무 길에서 비어 있던 한 칸을 채웠어요.','소 보러 가기',50,57]
 ];
 const variants={
- neighbor:[...pages.neighbor[3].slice(0,2),['rain-2','메뉴판에 적기','카르멘이 ‘비 오는 날’을 메뉴에 올렸어요. 맑은 날에도 잘 팔릴까요?','다음 날 만나기',48,75]],
- fond:[pages.fond[3][0],['rain-3','다시 만난 날','날이 맑아도 손님들이 ‘비 오는 날’을 찾았대요. 카르멘이 어제 고른 이름을 기억해 줬어요.','하트 확인하기',48,75],pages.fond[3][2]],
  outing:[...pages.outing[3].slice(0,2),['restdate-2','나란히 쉬기','평소라면 달리자고 할 애비게일도 오늘은 곁에서 쉬고 싶대요.','기운 확인하기',48,76],['restdate-3','잠깐의 휴식','호감도가 오르고 기운을 20까지 회복해요. 오늘의 데이트는 여기까지예요.','결혼 생활 보기',47,50]],
  family:[...pages.family[3].slice(0,2),['meal-2','도시락 받기','셰인이 계란 프라이를 챙겨 줬어요. 가방에 빈칸이 있어야 받을 수 있어요.','가방 확인하기',46,75],['meal-3','점심 준비 끝','아래 도구 줄에 계란 프라이가 들어왔어요. 대신 오늘은 내가 밭에 물을 줘야 해요.','주점으로 돌아가기',52,94]]
 };
-let rainy=false;
 const $=q=>document.querySelector(q);
 const dialog=$('dialog');
 // Optional timing practice. The still frames and enlarged view always show the engine capture.
@@ -150,17 +139,28 @@ function tabs(){
  nav.dataset.list=list[0];nav.replaceChildren();
  $('.brand span').textContent=list===groups[0]?'농장의 하루':'최신 화면으로';
  for(const k of list){
-  const link=document.createElement('a');link.textContent=pages[k][0];link.href='#'+k;nav.append(link)
+  const link=document.createElement('a');link.textContent=pages[k][0];link.href=(['neighbor','fond'].includes(k)?'days.html':'')+'#'+k;nav.append(link)
  }
 }
 const reel=$('#reel');
+function clip(){
+ if(key==='craft'&&rows===pathRows)return 'path';
+ if(key==='outing'&&rows===variants.outing)return 'pause_date';
+ if(key==='family'&&rows===variants.family)return 'meal';
+ return key;
+}
 function endReel(){
  reel.pause();
  reel.hidden=$('#endReel').hidden=true;
- $('#watch').hidden=!combat.includes(key);
+ $('#watch').hidden=false;
+ $('#watch').textContent=combat.includes(key)?'▶ 전투 재생 · 0.5배':'▶ 플레이 영상';
+ $('#allDays').href=combat.includes(key)?'days.html':'days.html#'+clip();
+ $('#allDays').textContent='영상 모아보기 ↗';
 }
 $('#watch').onclick=()=>{
- reel.src='interface/play/trails/scenes/'+key+'.mp4';
+ extinguish();
+ reel.src=(combat.includes(key)?'interface/play/trails/scenes/'+key:'days/'+clip())+'.mp4';
+ reel.setAttribute('aria-label',pages[key][0]+' 플레이 영상');
  reel.hidden=$('#endReel').hidden=false;
  $('#watch').hidden=true;
  reel.muted=true;
@@ -193,16 +193,16 @@ function show(i){
  $('main').classList.toggle('profile',key==='fond'&&i!==1);
  $('main').classList.toggle('making',key==='craft'&&i<2);
  const craftPick=key==='craft'&&i===0;
- const reply=i===1&&['neighbor','outing','family'].includes(key);
+ const reply=i===1&&['outing','family'].includes(key);
  const choice=craftPick||reply||dodge;
  $('#answers').hidden=!reply;
  if(reply){
   $('#answers').dataset.mode=key;
-  const names={neighbor:['두 그릇째','비 오는 날'],outing:['같이 걷자','여기서 쉬자'],family:['밭에 물 주기','도시락 싸기']}[key];
+  const names={outing:['같이 걷자','여기서 쉬자'],family:['밭에 물 주기','도시락 싸기']}[key];
   $('#first').setAttribute('aria-label',names[0]);
   $('#second').setAttribute('aria-label',names[1])
  }
- $('#path').textContent=dodge?'그대로 있기':craftPick?'나무 길 →':key==='neighbor'?'비 오는 날':key==='outing'?'쉬기':'도시락';
+ $('#path').textContent=dodge?'그대로 있기':craftPick?'나무 길 →':key==='outing'?'쉬기':'도시락';
  $('#path').hidden=!choice;
  $('#parts').hidden=!craftPick;
  $('#prev').hidden=craftPick||dodge;
@@ -223,12 +223,13 @@ function show(i){
 function open(){
  if(dialog.open)dialog.close();
  const k=location.hash.slice(1);
+ if(k==='neighbor'||k==='fond'){location.replace('days.html#'+k);return}
  if(/^(maps|basket|edges)-[0-9]+$/.test(k)){
   location.replace('map.html#'+k);
   return
  }
  key=Object.hasOwn(pages,k)?k:'duel';
- const [name,title,tip,list]=pages[key];rows=key==='fond'&&rainy?variants.fond:list;
+ const [name,title,tip,list]=pages[key];rows=list;
  window.scrollTo(0,0);
  $('main').classList.toggle('menu',['cook','craft','dairy','pasture','neighbor','fond','outing','family'].includes(key));
  document.title=name+' · 농장의 하루';
@@ -257,7 +258,6 @@ function craft(path){
  renderStrip();show(1);
 }
 function reply(other){
- if(key==='neighbor')rainy=other;
  rows=other?variants[key]:pages[key][3];
  renderStrip();show(2)
 }
@@ -276,7 +276,7 @@ function move(d){
 $('#prev').onclick=()=>move(-1);
 function advance(){
  if(key==='craft'&&part===0)return craft(false);
- if(['neighbor','outing','family'].includes(key)&&part===1)return reply(false);
+ if(['outing','family'].includes(key)&&part===1)return reply(false);
  if(key==='cook'&&part===0)return cookPractice();
  if(fire!==null)return takeOut();
  move(1)

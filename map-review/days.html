@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111e22">
+<title>플레이 영상 · 농장의 하루</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="days/film.css">
+<script defer src="days/film.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a href="./" class="brand" aria-label="농장의 하루 첫 화면"><svg width="34" height="28" viewBox="0 0 17 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffda88" d="M11 0h3v1h1v3h-1v1h-3V4h-1V1h1z"/><path fill="#6eb69d" d="M0 9h2V7h2V5h2V3h2v2h2v2h2v2h1v3H0z"/><path fill="#c6ee97" d="M0 11h3V9h3V8h3v1h3v2h2v2H0z"/><path fill="#f9e6b2" d="M8 8h2v2H8v1H6v1h3v1h2v1H5v-1h3v-1H3v-2h2v-1h3z"/></svg>농장의 하루</a>
+<div class="top"><a href="./">광산 전투</a><a href="archive.html">지난 작업 ↗</a></div>
+</div></header>
+<main class="wrap">
+<div class="heading"><h1>플레이 영상 <span id="total"></span></h1><p>고닷 시험 농장 · 자동 입력으로 녹화한 무음 영상</p></div>
+<nav aria-label="분야별 영상" id="groups"></nav>
+<div class="layout">
+<section class="viewer">
+<video id="film" playsinline controls muted loop preload="metadata" width="1280" height="720" aria-describedby="desc"></video>
+<div class="bar">
+<button id="restart" type="button">↺ 처음부터</button><button id="slow" aria-pressed="false" type="button">0.5배속</button>
+<button id="loop" aria-pressed="true" type="button">반복</button>
+<button id="link" type="button">링크 복사</button>
+</div>
+<div class="info" aria-live="polite"><small id="where"></small><h2 id="name"></h2><p id="desc"></p><strong id="how"></strong></div>
+<div id="chapters" aria-label="영상 속 장면"></div>
+<p id="detail"></p>
+<div class="end"><a id="still" hidden>장면별 설명 ↗</a><a id="next"></a></div>
+</section>
+<aside><div class="row"><h2 id="category"></h2><span id="counter"></span></div><div id="list"></div></aside>
+</div>
+<footer>시험용 농장과 장비로 각 상황을 준비했습니다. 대화와 동작, 판정은 게임 화면에서 녹화했습니다. <a href="archive.html">지난 작업 보기 ↗</a></footer>
+</main>
+</body></html>
