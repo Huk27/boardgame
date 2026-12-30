@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#10211f">
 <link rel="icon" href="data:,">
 <title>농장의 하루 · 실제 게임 화면</title>
-<link rel="stylesheet" href="interface/play/trails/guide.css?v=12">
+<link rel="stylesheet" href="interface/play/trails/guide.css?v=13">
 </head>
 <body>
 <header><div>
@@ -20,6 +20,9 @@
  <div class="head"><h1></h1><span>고닷 시험 농장 · 혼자 플레이</span></div>
  <figure>
   <div id="frame"><button id="screen" aria-label="게임 화면 크게 보기"><img id="scene" width="1280" height="720" alt=""><span>크게 보기 ⤢</span></button>
+   <button id="watch" hidden>▶ 전투 재생 · 0.5배</button>
+   <video id="reel" hidden controls playsinline muted preload="none" aria-label="고닷 전투 장면 느리게 보기"></video>
+   <button id="endReel" hidden>설명으로 ×</button>
    <div id="parts" hidden>
     <button id="plank" aria-label="화면에서 나무 길 고르기"></button>
     <button id="fence" aria-label="화면에서 울타리 고르기"></button>
@@ -45,6 +48,6 @@
  </figure>
 </main>
 <dialog aria-label="실제 게임 화면 원본"><button id="close">닫기 ×</button><img alt=""><p></p></dialog>
-<script type="module" src="interface/play/trails/guide.js?v=12"></script>
+<script type="module" src="interface/play/trails/guide.js?v=13"></script>
 </body>
 </html>

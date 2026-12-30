@@ -1,5 +1,29 @@
 // Each panel is an unmodified frame from the game. Focus points keep the action in view on small screens.
 const pages={
+ duel:['기본 조작','C를 꾹 누르고, 피할 땐 WASD','게임에서는 C 대신 마우스 왼쪽 버튼을 꾹 눌러도 돼요. 화면 왼쪽 아래에서 전투를 재생해 보세요.',[
+  [1,'등 뒤의 슬라임','캐릭터는 왼쪽을 보고 있고 슬라임은 오른쪽에 있어요. 몸을 먼저 돌릴 필요가 없어요.','C 누르기',51,48],
+  [2,'자동으로 돌아서기','검이 닿는 거리의 적을 향해 돌아섰어요. 계속 누르면 다음 공격도 이어져요.','계속 누르기',51,48],
+  [3,'첫 타격','슬라임이 처음 찍은 자리에 곧 떨어져요. C를 누른 채 S로 아래로 움직여 보세요.','아래로 피하기',51,48],
+  [4,'걷기로 끊기','검을 거두고 원 밖으로 나왔어요. 움직임을 멈추면 누르고 있던 공격이 이어져요.','슬라임 상대하기',51,49]
+ ],'slime'],
+ slime:['슬라임','슬라임은 처음 찍은 곳에 떨어져요','주황색 원이 차면 뛰어올라요. 착지할 때 원 안에 있으면 맞아요.',[
+  [1,'어디에 떨어질까?','발밑에 원이 생겼어요. 지금 움직여도 슬라임은 처음 겨냥했던 곳으로 뛰어요.','아래로 피하기',53,49],
+  [2,'점프','슬라임이 공중에 떠 있어요. 원 밖으로 나왔으니 되돌아갈 준비를 해요.','착지 보기',51,48],
+  [3,'반격 기회','헛짚은 슬라임의 발밑이 민트색으로 바뀌었어요. 가까이 가서 한 번 베어 보세요.','다가가서 베기',50,44],
+  [4,'밀어내기','검으로 반격해 슬라임을 멀리 날렸어요. 반격은 방어력을 계산하기 전에 공격력이 두 배가 돼요.','박쥐 상대하기',50,41]
+ ],'wing'],
+ wing:['박쥐','박쥐를 바위게 쪽으로 유인해요','박쥐의 돌진 방향은 한 번 정해지면 바뀌지 않아요. 다른 몹을 박쥐와 일직선에 두면 돼요.',[
+  [1,'일직선에 서기','오른쪽 박쥐가 나를 겨냥했어요. 내 왼쪽에는 바위처럼 웅크린 게가 있어요.','아래로 피하기',53,49],
+  [2,'길 비켜 주기','내가 옆으로 빠져도 박쥐는 표시된 길을 따라 날아가요. 그 끝에 바위게가 있어요.','충돌 보기',51,45],
+  [3,'둘이 꽈당','박쥐가 바위게에 부딪혀 둘 다 넘어졌어요. 이때는 가까이 가도 안전해요.','틈을 타서 베기',48,45],
+  [4,'반격','둘이 쓰러진 틈에 검을 휘둘렀어요. 박쥐 한 마리만 있어도 돌진을 흘리면 반격할 수 있어요.','바위게 상대하기',48,45]
+ ],'shell'],
+ shell:['바위게','한 발 물러서서 껍질이 열릴 때를 노려요','껍질을 닫았을 때는 검이 튕겨요. 곡괭이로 바꿀 필요 없이 집게를 피하고 검으로 칠 수 있어요.',[
+  [1,'바위가 움직여요','바위처럼 보이던 게가 집게를 휘두를 준비를 해요. 이번 원은 게를 중심으로 생겨요.','뒤로 물러나기',52,48],
+  [2,'사거리 밖으로','게는 달려들지 않아요. 원 밖에서 집게를 한 번 휘두를 때까지 기다리세요.','잠깐 기다리기',54,48],
+  [3,'껍질이 열렸어요','집게가 빗나가서 바위 아래 맨몸이 드러났어요. 지금이 다가갈 때예요.','파고들어 베기',54,48],
+  [4,'빈틈에 한 방','같은 검으로 껍질 아래를 맞혔어요. 반격을 놓쳤다면 다음에 열릴 때 다시 노려 보세요.','처음으로',51,48]
+ ],'duel'],
  neighbor:['주민 교류','카르멘의 수프에 이름을 붙여 주세요','오늘 인사를 나눈 뒤 빈손으로 한 번 더 말을 걸어 보세요. 질문을 건네는 주민은 여덟 명이에요.',[
   [1,'주점에서 만나기','카르멘이 새 수프를 만들었어요. 메뉴판에 뭐라고 쓸지 같이 정해 봐요.','말 걸기',48,52],
   [2,'이름 짓기','어떤 이름이 더 맛있게 들리나요? 그림 속 대답을 눌러 보세요.','두 그릇째',43,67],
@@ -118,7 +142,8 @@ function takeOut(){
 }
 let key,part=0,rows;
 const url=n=>'interface/play/trails/scenes/'+(typeof n==='string'?n:key+'-'+n)+'.webp';
-const groups=[['neighbor','fond','outing','family'],['pasture','dairy','craft'],['gather','wood','cook'],['harvest','fish','mine','fight']];
+const combat=['duel','slime','wing','shell'];
+const groups=[combat,['neighbor','fond','outing','family'],['pasture','dairy','craft'],['gather','wood','cook'],['harvest','fish','mine','fight']];
 function tabs(){
  const nav=$('nav'),list=groups.find(g=>g.includes(key));
  if(nav.dataset.list===list[0])return;
@@ -128,13 +153,48 @@ function tabs(){
   const link=document.createElement('a');link.textContent=pages[k][0];link.href='#'+k;nav.append(link)
  }
 }
+const reel=$('#reel');
+function endReel(){
+ reel.pause();
+ reel.hidden=$('#endReel').hidden=true;
+ $('#watch').hidden=!combat.includes(key);
+}
+$('#watch').onclick=()=>{
+ reel.src='interface/play/trails/scenes/'+key+'.mp4';
+ reel.hidden=$('#endReel').hidden=false;
+ $('#watch').hidden=true;
+ reel.muted=true;
+ reel.play().catch(()=>{if(!reel.hidden)endReel()})
+};
+$('#endReel').onclick=endReel;
+function standStill(){
+ show(0);
+ const caption={
+  slime:'그 자리에 떨어진 슬라임에게 맞았어요. 이번에는 원 밖으로 걸어 나가 보세요.',
+  wing:'박쥐가 바위게에 닿기 전에 나부터 들이받았어요. 이번에는 아래로 비켜 보세요.',
+  shell:'집게에 맞았어요. 다음에는 바위게가 몸을 내밀기 전에 원 밖으로 나가세요.'
+ }[key];
+ $('#scene').src=url(5);
+ $('#scene').alt=caption;
+ $('#what').textContent='그대로 있으면 맞아요';
+ $('#how').textContent=caption;
+ $('#num').textContent='다른 결과';
+ $('#next').textContent='다시 해 보기 ↻';
+ $('#path').hidden=true;
+ $('#prev').disabled=false;
+ $('#strip button').setAttribute('aria-pressed',false);
+ part=-1
+}
 function show(i){
  extinguish();
+ endReel();
+ $('main').classList.toggle('combat',combat.includes(key));
+ const dodge=combat.includes(key)&&key!=='duel'&&i===0;
  $('main').classList.toggle('profile',key==='fond'&&i!==1);
  $('main').classList.toggle('making',key==='craft'&&i<2);
  const craftPick=key==='craft'&&i===0;
  const reply=i===1&&['neighbor','outing','family'].includes(key);
- const choice=craftPick||reply;
+ const choice=craftPick||reply||dodge;
  $('#answers').hidden=!reply;
  if(reply){
   $('#answers').dataset.mode=key;
@@ -142,10 +202,10 @@ function show(i){
   $('#first').setAttribute('aria-label',names[0]);
   $('#second').setAttribute('aria-label',names[1])
  }
- $('#path').textContent=craftPick?'나무 길 →':key==='neighbor'?'비 오는 날':key==='outing'?'쉬기':'도시락';
+ $('#path').textContent=dodge?'그대로 있기':craftPick?'나무 길 →':key==='neighbor'?'비 오는 날':key==='outing'?'쉬기':'도시락';
  $('#path').hidden=!choice;
  $('#parts').hidden=!craftPick;
- $('#prev').hidden=craftPick;
+ $('#prev').hidden=craftPick||dodge;
  $('#next').classList.toggle('choice',choice);
  $('#pot').hidden=key!=='cook'||i===2;
  $('#pot').setAttribute('aria-label',i===0?'불 올리기':'꺼내기');
@@ -167,7 +227,7 @@ function open(){
   location.replace('map.html#'+k);
   return
  }
- key=Object.hasOwn(pages,k)?k:'neighbor';
+ key=Object.hasOwn(pages,k)?k:'duel';
  const [name,title,tip,list]=pages[key];rows=key==='fond'&&rainy?variants.fond:list;
  window.scrollTo(0,0);
  $('main').classList.toggle('menu',['cook','craft','dairy','pasture','neighbor','fond','outing','family'].includes(key));
@@ -204,10 +264,11 @@ function reply(other){
 $('#first').onclick=()=>reply(false);
 $('#second').onclick=()=>reply(true);
 $('#later').onclick=()=>show(0);
-$('#path').onclick=()=>key==='craft'?craft(true):reply(true);
+$('#path').onclick=()=>combat.includes(key)?standStill():key==='craft'?craft(true):reply(true);
 $('#plank').onclick=()=>craft(true);
 $('#fence').onclick=()=>craft(false);
 function move(d){
+ if(part<0)return show(0);
  const i=part+d;
  if(i>=rows.length&&pages[key][4])location.hash=pages[key][4];
  else if(i>=0)show(i%rows.length)
@@ -226,15 +287,19 @@ $('#screen').onclick=()=>{
  if(fire!==null)show(part);
  const img=$('dialog img');
  img.src=$('#scene').src;img.alt=$('#scene').alt;
- $('dialog p').textContent=rows[part][2];
+ $('dialog p').textContent=$('#how').textContent;
  dialog.showModal();
- dialog.scrollLeft=dialog.scrollWidth*rows[part][4]/100-dialog.clientWidth/2;
- dialog.scrollTop=Math.max(0,img.clientHeight*rows[part][5]/100-dialog.clientHeight/2)
+ dialog.scrollLeft=dialog.scrollWidth*rows[Math.max(0,part)][4]/100-dialog.clientWidth/2;
+ dialog.scrollTop=Math.max(0,img.clientHeight*rows[Math.max(0,part)][5]/100-dialog.clientHeight/2)
 };
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 window.addEventListener('keydown',e=>{
  if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(!reel.hidden){if(e.key==='Escape')endReel();return}
+ if(key==='duel'&&!e.repeat&&((part<2&&e.code==='KeyC')||(part===2&&e.code==='KeyS'))){
+  advance();e.preventDefault();return
+ }
  if(['ArrowRight','ArrowLeft'].includes(e.key)){move(e.key==='ArrowRight'?1:-1);e.preventDefault()}
 });
 window.addEventListener('hashchange',open);
