@@ -1,7 +1,9 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
-const names = {before:'게임 원본',old:'이전 시안',new:'수정안'};
+const names = {before:'게임 원본',first:'첫 시안',old:'이전 시안',new:'수정안'};
+const tabs=$('.house-tabs');
+const dirs=tabs ? {first:'',old:'revision/',new:'polished/'} : {old:'',new:'v2/'};
 const rooms = groups.flatMap(([group, items]) =>
   items.map(([id,label,title,desc,details]) => {
     const [,x,y,span] = details[0];
@@ -21,7 +23,7 @@ function element(tag, cls, label) {
 }
 
 function setImage(img, r, version, factor) {
-  const prefix=version==='new'||version==='thumb'?'v2/':'';
+  const prefix=dirs[version==='thumb'?'new':version] || '';
   const light=version==='thumb'?'day':version==='before'?'before':time;
   const src=prefix+r.id+'-'+light+'.png';
   img.width = Math.round(r.w*factor);
@@ -65,8 +67,18 @@ function makeList(parent,key) {
   }
   parent.append(list);
 }
-makeList($('aside'),'desktop');
-makeList(listDialog,'mobile');
+if (tabs) {
+  for (const room of rooms) {
+    const link=element('a','house');
+    link.href='#'+room.id;
+    crop(link,room,'thumb',48,32,64/room.span);
+    link.append(room.label);
+    tabs.append(link);
+  }
+} else {
+  makeList($('aside'),'desktop');
+  makeList(listDialog,'mobile');
+}
 
 function fit() {
   const frame = $('.frame');
@@ -82,7 +94,7 @@ function fit() {
 }
 
 function update() {
-  const left=mode==='before'?'before':'old';
+  const left=mode==='new'?'old':mode;
   setImage($('.base'),room,left,1);
   setImage($('.draft'),room,'new',1);
   $('.base').alt = room.title+' '+names[left];
@@ -122,19 +134,19 @@ function select() {
     return button;
   }));
   showDetail(0);
-  document.title = room.title+' · 마을 실내 24곳';
+  document.title = room.title+(tabs?' · 집 인테리어':' · 마을 실내 24곳');
   $('h1').textContent = room.title;
   $('.paging b').textContent = String(index+1).padStart(2,'0');
   $('#about').textContent = room.desc;
-  $('.menu span').textContent = room.group+' · '+(index+1)+' / '+rooms.length;
-  for (const a of all('.row')) {
+  if (!tabs) $('.menu span').textContent = room.group+' · '+(index+1)+' / '+rooms.length;
+  for (const a of all(tabs?'.house':'.row')) {
     if (a.hash==='#'+room.id) {
       a.setAttribute('aria-current','page');
-      a.parentElement.open = true;
+      if (!tabs) a.parentElement.open = true;
     } else a.removeAttribute('aria-current');
   }
   update();
-  reveal($('aside .list'));
+  if (!tabs) reveal($('aside .list'));
 }
 function reveal(list) {
   const current = list.querySelector('[aria-current]');
@@ -151,7 +163,7 @@ window.addEventListener('keydown',e=>{
   if (e.key==='ArrowRight') step(1);
   if (e.key==='ArrowLeft') step(-1);
 });
-$('.menu').onclick = ()=>{
+if (!tabs) $('.menu').onclick = ()=>{
   listDialog.showModal();
   reveal($('#roomList .list'));
 };
@@ -176,7 +188,7 @@ function magnify(version,factor,point) {
   const center = point || [(view.scrollLeft+view.clientWidth/2)/scale,(view.scrollTop+view.clientHeight/2)/scale];
   scale=factor;
   enlarged=version;
-  $('#zoom strong').textContent=room.label+(version==='before'?' · 원본':time==='day'?' · 낮':' · 저녁');
+  $('#zoom strong').textContent=room.label+' · '+names[version]+(version==='before'?'':time==='day'?' · 낮':' · 저녁');
   setImage($('#large'),room,version,scale);
   $('#large').alt = room.title+' '+names[version];
   all('[data-scale]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.scale)===scale));

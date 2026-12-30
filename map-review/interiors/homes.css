@@ -1,0 +1,51 @@
+/* Three-room view. Keep both close-ups on screen alongside the room. */
+main{display:block;padding-top:0}
+.house-tabs{display:flex;align-items:center;gap:32px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.house-tabs a{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:650;color:var(--sub);padding:17px 0 15px;border-bottom:3px solid transparent}
+.house-tabs [aria-current]{border-color:var(--accent);color:var(--accent)}
+.house-tabs a:hover{color:var(--accent)}
+.house-tabs .cut{border-radius:5px}
+.header .village{color:var(--accent)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(322px,32%);gap:30px;align-items:start}
+.inspector{min-width:0;border-left:1px solid var(--line);padding-left:26px}
+.inspector .more{margin:0 0 14px;padding-top:6px;border:0}
+.thumbs{display:grid;grid-template-columns:1fr}
+.thumbs button{gap:6px;width:100%}
+.sample{padding:6px 0}
+.frame{min-height:0}
+footer{margin:18px 0 0}
+article{padding:0 0 24px}
+.tools .group button{padding:0 12px}
+#zoom .modes{flex-wrap:wrap}
+@media(max-width:1130px){
+ .workspace{gap:18px}.inspector{padding-left:17px}
+ .tools .group button,.tool{padding:0 9px}
+}
+@media(max-width:1020px){
+ .workspace{display:block}
+ .inspector{padding:0;border:0}.inspector .more{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+ .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .house-tabs{margin-bottom:18px}
+}
+@media(max-width:630px){
+ .house-tabs{gap:0;justify-content:space-between}
+ .house-tabs a{font-size:14px;padding:12px 0;gap:6px}
+ .house-tabs .cut{width:30px!important;height:28px!important}
+ .house-tabs .cut img{transform:translate(-9px,-2px)}
+ .header nav a{font-size:12px}.header nav{gap:10px}
+ .tool{padding:0 13px}
+ .versions button{padding:0 7px}
+ #zoom .modes{padding:6px 3px;gap:4px}
+ #zoom .group button{padding:0 8px}
+}
+@media(max-width:410px){
+ #zoom .group button{font-size:12px;padding:0 6px}
+ .tools .versions button{padding:0 4px}
+ .tools .time button{padding:0 15px}
+}
+@media(max-width:360px){
+ .house-tabs a{font-size:13px}.header .brand{font-size:15px}
+ .header .brand svg{width:28px}
+ .header nav{gap:8px}
+ #zoom .group button{padding:0 5px}
+}

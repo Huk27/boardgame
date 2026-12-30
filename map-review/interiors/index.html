@@ -2,147 +2,51 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#101a1a">
 <title>집 인테리어 · 봄 지도 검토실</title>
-<style>
-:root{color-scheme:dark;--bg:#101a1a;--ink:#f5f3e8;--sub:#b3c3bb;--line:#32423e;--accent:#c6ee97;--panel:#1d2e2a;--stage:#050304;font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all}
-a,button{font:inherit;color:inherit;font-size:15px;font-weight:650;text-decoration:none;background:none;cursor:pointer;border:0;padding:0}
-button:focus-visible,a:focus-visible,.picture:has(input:focus-visible){outline:3px solid #ffdc94;outline-offset:3px}a:hover,button:hover{color:var(--accent)}
-main,header>div{width:min(1120px,100% - 76px);margin:auto}
-header{border-bottom:1px solid var(--line)}header>div,nav,.logo,.toolbar,.switch,.titlebar,.options,.dialogbar{display:flex;align-items:center}
-header>div,.toolbar,.titlebar,.dialogbar{justify-content:space-between}
-header>div{min-height:72px;gap:16px}.logo{gap:11px;font-size:20px;font-weight:800;letter-spacing:-.9px}
-nav{align-self:stretch;gap:34px}nav a{color:var(--sub);display:flex;align-items:center;position:relative}
-nav a[aria-current]{color:var(--accent)}nav a[aria-current]::after{content:"";position:absolute;height:3px;background:var(--accent);bottom:-1px;width:100%}
-.back{font-size:14px;color:var(--sub);display:inline-block;margin:25px 0 18px}
-.titlebar{gap:16px;margin-bottom:18px}h1{font-size:clamp(24px,3vw,32px);letter-spacing:-1.3px;line-height:1.2;margin:0}
-.titlebar small{font-size:13px;letter-spacing:.25px;color:var(--accent);border:1px solid #4a654e;border-radius:18px;padding:5px 11px;white-space:nowrap}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:28px;align-items:start}
-.toolbar{margin-bottom:12px;gap:8px;flex-wrap:wrap}.switch{gap:3px;background:#20302e;padding:4px;border-radius:10px}
-.switch button,.options button,.dialogbar button{font-size:14px;border-radius:7px;padding:8px 15px;color:var(--sub);white-space:nowrap}
-.switch button[aria-pressed=true]{background:var(--accent);color:#183324}
-.options{gap:8px}.options button,.dialogbar button{border:1px solid #40504a;background:#152322;padding:9px 13px;color:var(--ink);display:flex;align-items:center;gap:6px}
-.options button:hover,.dialogbar button:hover,.switch button:hover:not([aria-pressed=true]){background:#304541;color:white}
-.options button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
-.frame{border-radius:12px;overflow:hidden;display:grid;place-items:center;background:var(--stage);min-height:385px;padding:10px;border:1px solid #283630}
-.picture{width:min(100%,var(--width));position:relative;isolation:isolate;user-select:none;--at:50%;aspect-ratio:var(--ratio)}
-img{image-rendering:pixelated;display:block} .picture img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.compare #proposal{clip-path:inset(0 0 0 var(--at))}
-#divider{position:absolute;inset:0 auto 0 var(--at);width:2px;transform:translateX(-1px);background:#fffce9;pointer-events:none}
-#divider span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fffce9;color:#192c28;display:grid;place-items:center;font-size:20px}
-input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;appearance:none;touch-action:pan-y}
-[hidden]{display:none!important}.caption{color:var(--sub);font-size:14px;line-height:1.6;margin:12px 0 0}
-aside{min-width:0}h2{margin:9px 0 21px;font-size:18px;letter-spacing:-.6px}
-figure{margin:0 0 22px}.detail{border-radius:9px;position:relative;width:100%;aspect-ratio:2;overflow:hidden;background:var(--stage)}.detail img{position:absolute;max-width:none}
-figcaption{margin-top:10px;font-size:14px;color:var(--sub);line-height:1.55}figcaption strong{display:block;color:var(--ink);font-size:16px;margin-bottom:3px;letter-spacing:-.4px}
-footer{border-top:1px solid var(--line);padding:19px 0 32px;margin-top:22px;color:#9aaeaa;font-size:13px;line-height:1.6}
-dialog{width:98vw;max-width:none;max-height:98dvh;background:var(--stage);padding:0;border:1px solid #40504a;border-radius:12px;color:var(--ink)}
-dialog::backdrop{background:#040909df}.dialogbar{padding:12px 14px;background:var(--bg);gap:10px}.dialogbar strong{font-size:15px}.dialogbar button{padding:8px 13px}
-#scroll{overflow:auto;max-height:calc(98dvh - 72px);overscroll-behavior:contain}#big{margin:auto}
-@media(max-width:950px){.layout{grid-template-columns:1fr;gap:12px}.details{display:grid;grid-template-columns:1fr 1fr;gap:20px}h2{margin:14px 0}main,header>div{width:calc(100% - 40px)}.frame{min-height:unset}footer{margin-top:4px}nav{gap:18px}}
-@media(max-width:670px){header>div{display:block;padding-top:16px}.logo{font-size:18px;gap:9px}nav{height:46px;justify-content:space-between;margin-top:6px;gap:5px}nav a{font-size:14px}.back{margin:18px 0 14px;font-size:13px}.titlebar{margin-bottom:14px;gap:5px}.titlebar small{font-size:11px;padding:4px 8px}h1{font-size:22px}.frame{padding:3px;border-radius:8px}.options{gap:5px}.switch button,.options button{font-size:13px;padding:8px 10px}.switch{gap:1px;padding:3px}.toolbar{gap:4px}.caption{font-size:13px}.details{gap:14px}figcaption{font-size:13px}figcaption strong{font-size:15px}main,header>div{width:calc(100% - 30px)}}
-@media(max-width:380px){.options button,.switch button{font-size:12px;padding:8px 7px}nav a{font-size:13px}h1{font-size:20px}.titlebar small{padding:3px 6px}.details{grid-template-columns:1fr;gap:0}}
-.revised{float:right;color:var(--accent);margin-top:25px}@media(max-width:670px){.revised{margin-top:18px;font-size:13px}}@media(max-width:360px){.back,.revised{font-size:12px}}
-.village{clear:both;display:flex;justify-content:space-between;align-items:center;background:#253b32;color:var(--accent);border:1px solid #405e4d;border-radius:9px;padding:12px 16px;margin:0 0 20px;font-size:15px}.village:hover{background:#324c3e}
-</style>
-</head>
+<link rel="stylesheet" href="gallery.css?v=1">
+<link rel="stylesheet" href="homes.css?v=1"></head>
 <body>
-<header><div>
-<a class="logo" href="../"><svg width="34" height="28" viewBox="0 0 17 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffda88" d="M11 0h3v1h1v3h-1v1h-3V4h-1V1h1z"/><path fill="#6eb69d" d="M0 9h2V7h2V5h2V3h2v2h2v2h2V6h2v2h2v2h1v3H0z"/><path fill="#c6ee97" d="M0 11h3V9h3V8h3v1h3v2h5v2H0z"/><path fill="#f9e6b2" d="M8 8h2v2H8v1H6v1h3v1h2v1H5v-1H3v-2h2v-1h3z"/></svg>집 인테리어</a>
-<nav aria-label="집 선택"><a href="#dario">유리 공방</a><a href="#wanda">바닷집</a><a href="#meadow">들판 집</a></nav>
+<header><div class="header">
+<a class="brand" href="../"><svg width="34" height="28" viewBox="0 0 17 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffda88" d="M11 0h3v1h1v3h-1v1h-3V4h-1V1h1z"/><path fill="#6eb69d" d="M0 9h2V7h2V5h2V3h2v2h2v2h2V6h2v2h2v2h1v3H0z"/><path fill="#c6ee97" d="M0 11h3V9h3V8h3v1h3v2h5v2H0z"/><path fill="#f9e6b2" d="M8 8h2v2H8v1H6v1h3v1h2v1H5v-1H3v-2h2v-1h3z"/></svg>집 인테리어</a>
+<nav><a href="../">봄 지도 검토실</a><a href="revision/">첫 수정 기록</a><a class="village" href="village/">마을 실내 24곳 ↗</a></nav>
 </div></header>
 <main>
-<a class="back" href="../">← 봄 지도 검토실</a><a class="revised" href="revision/">소품 수정 전후 보기 →</a>
-<a class="village" href="village/">마을 실내 24곳 둘러보기 <span>→</span></a>
-<div class="titlebar"><h1 aria-live="polite"></h1><small>검토용 시안</small></div>
-<div class="layout">
+<nav class="house-tabs" aria-label="집 선택"></nav>
+<article>
+<div class="workspace">
 <section aria-label="방 전체">
-<div class="toolbar">
-<div class="switch" role="group" aria-label="표시할 모습"><button data-mode="before">현재</button><button data-mode="day">낮 시안</button><button data-mode="dusk">저녁 시안</button></div>
-<div class="options">
-<button id="compare" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 0v16M6 3H1v10h5M10 3h5v10h-5"/></svg>비교</button>
-<button id="zoom"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l5 5M4 6.5h5M6.5 4v5"/></svg>확대</button>
+<div class="flex"><h1 aria-live="polite"></h1><div class="paging">
+<span><b></b> / 03</span>
+<button id="prev" aria-label="이전 장소"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 4-6 6 6 6"/></svg></button>
+<button id="next" aria-label="다음 장소"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 4 6 6-6 6"/></svg></button>
 </div></div>
-<div class="frame"><div class="picture">
-<img id="before" alt=""><img id="proposal" alt="">
-<div id="divider" hidden><span>↔</span></div>
-<input type="range" value="50" aria-label="현재 모습과 시안의 경계" hidden>
+<div class="tools">
+<div class="group versions" role="group" aria-label="표시할 모습"><button data-version="before">게임 원본</button><button data-version="first">첫 시안</button><button data-version="old">이전 시안</button><button data-version="new">수정안</button></div>
+<div class="group time" role="group" aria-label="시안 시간대"><button data-time="day">낮</button><button data-time="dusk">저녁</button></div>
+<div class="modes">
+<button class="tool" id="compare" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 0v16M6 3H1v10h5M10 3h5v10h-5"/></svg>비교</button>
+<button class="tool" id="expand"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l5 5M4 6.5h5M6.5 4v5"/></svg>확대</button>
 </div></div>
-<p class="caption" aria-live="polite"></p>
+<div class="frame"><div class="picture"><img class="base" alt=""><img class="draft" alt=""><div class="handle" hidden><span>↔</span></div><input type="range" min="0" max="100" value="50" aria-label="두 그림의 경계" hidden></div></div>
+<p id="hint" hidden></p><p id="about"></p>
 </section>
-<aside><h2>새로 그린 소품</h2><div class="details"></div></aside>
+<section class="inspector" aria-label="소품별 비교">
+<div class="more"><h2>소품별 비교</h2><span>눌러서 4배로 보기</span></div>
+<div class="details" role="group" aria-label="비교할 소품"></div>
+<div class="thumbs"><button data-detail="old"><span>이전 시안</span><span class="sample"></span></button><button data-detail="new"><span>수정안</span><span class="sample"></span></button></div>
+</section>
 </div>
-<footer>게임 적용 전 시안입니다. 저녁빛은 조명 효과를 미리 볼 수 있도록 따로 렌더링했습니다.</footer>
+<footer>게임에 적용하기 전의 검토용 시안입니다. 저녁 조명은 별도로 렌더링했습니다.</footer>
+</article>
 </main>
-<dialog aria-label="확대 보기"><div class="dialogbar"><strong></strong><button id="close">닫기 ✕</button></div><div id="scroll"><img id="big" alt=""></div></dialog>
-<script>
-const rooms={
- dario:{name:'다리오의 유리 공방',w:352,h:320,about:'왼쪽은 완성품을 파는 곳, 오른쪽은 유리를 녹이는 곳입니다. 다락으로 오르는 사다리 앞은 비워 뒀습니다.',
- details:[[105,142,106,'강을 담은 세 폭의 유리창','다리오가 강가에서 본 노을을 유리로 옮겼습니다. 낮에는 마룻바닥에 세 가지 색이 비칩니다.'],[225,216,68,'쇠상 위의 유리','긴 막대 끝에 달군 유리를 감았습니다. 가마 옆 벽에는 집게를 걸었습니다.']]},
- wanda:{name:'완다의 바닷집',w:432,h:224,about:'세척통과 통발은 물청소가 쉬운 왼쪽에 모았습니다. 오른쪽 침실에는 낡은 원고를 펼쳐 둘 독서 자리를 뒀습니다.',
- details:[[90,13,98,'등대가 보이는 창','무전기로 물때를 들으며 창 너머 돛단배를 볼 수 있습니다. 침실의 둥근 창에서도 같은 바다가 보입니다.'],[82,80,128,'나침반 러그','젖은 작업장과 침실 사이에 놓았습니다. 별 모양 바늘과 술 장식을 바닷빛 실로 엮었습니다.']]},
- meadow:{name:'재스와 하나의 들판 집',w:448,h:320,about:'왼쪽은 하나가 국수를 뽑는 부엌, 오른쪽은 재스가 치즈를 만드는 작업실입니다. 두 사람이 함께 쓰는 식탁을 가운데 놓았습니다.',
- details:[[154,143,94,'과수원 쪽 식탁 창','들판 너머 지붕이 보이는 창 아래 꽃 상자를 놓았습니다. 해가 지면 멀리 보이는 집에도 불이 켜집니다.'],[232,14,104,'포도 덩굴과 벽시계','하나가 편지를 쓰는 책상 위로 포도 덩굴을 올렸습니다. 아래층 모종 선반에도 같은 잎과 열매를 달았습니다.']]}
-};
-const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-const modes={before:'현재 모습',day:'낮 시안',dusk:'저녁 시안'};
-let key,room,mode='day',last='day',compare=false;
-const picture=$('.picture'), bar=$('input'), dialog=$('dialog');
-const url=m=>key+'-'+m+'.png';
-function paint(){
- const next=mode==='before'?last:mode;
- if($('#before').getAttribute('src')!==url('before')) $('#before').src=url('before');
- $('#before').alt=room.name+' 현재 모습';
- $('#proposal').src=url(next);$('#proposal').alt=room.name+' '+modes[next];
- $('#before').hidden=mode!=='before'&&!compare;$('#proposal').hidden=mode==='before';
- bar.hidden=$('#divider').hidden=!compare;
- picture.classList.toggle('compare',compare);
- $('#compare').setAttribute('aria-pressed',compare);
- all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',mode===b.dataset.mode));
- $('.caption').textContent=compare?'왼쪽은 현재 모습, 오른쪽은 '+modes[next]+'입니다. 구분선을 좌우로 움직여 비교하세요.':room.about;
- $('.details').replaceChildren();
- for(const [x,y,width,title,desc] of room.details){
-  const card=document.createElement('figure');
-  card.innerHTML='<div class="detail"><img alt=""></div><figcaption><strong></strong></figcaption>';
-  const img=card.querySelector('img');img.src=url(next);img.alt=title+' '+modes[next];
-  Object.assign(img.style,{width:100*room.w/width+'%',left:-100*x/width+'%',top:-200*y/width+'%'});
-  card.querySelector('strong').textContent=title;card.querySelector('figcaption').append(desc);
-  $('.details').append(card);
- }
- $('h2').textContent='새 소품 · '+modes[next];
-}
-function loadRoom(){
- if(dialog.open)dialog.close();
- key=Object.hasOwn(rooms,location.hash.slice(1))?location.hash.slice(1):'dario';
- room=rooms[key];document.title=room.name+' · 집 인테리어';$('h1').textContent=room.name;
- all('nav a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- picture.style.setProperty('--ratio',room.w+'/'+room.h);
- picture.style.setProperty('--width','min('+room.w*2.4+'px, '+(room.w/room.h*66)+'vh)');
- paint();
-}
-for(const b of all('[data-mode]'))b.onclick=()=>{
- mode=b.dataset.mode;if(mode==='before')compare=false;else last=mode;paint();
-};
-$('#compare').onclick=()=>{compare=!compare;if(compare)mode=last;paint()};
-bar.oninput=()=>picture.style.setProperty('--at',bar.value+'%');
-$('#zoom').onclick=()=>{
- const img=$('#big');img.src=url(mode);img.alt=$('.dialogbar strong').textContent=room.name+' · '+modes[mode];
- img.style.width=room.w*(innerWidth<680?3:4)+'px';dialog.showModal();
- $('#scroll').scrollTo(0,0);
-};
-$('#close').onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-addEventListener('hashchange',loadRoom);
-addEventListener('keydown',e=>{
- if(dialog.open||e.target===bar||e.altKey||e.metaKey||e.ctrlKey)return;
- if(['ArrowRight','ArrowLeft'].includes(e.key)){
-  const keys=Object.keys(rooms);location.hash=keys[(keys.indexOf(key)+(e.key==='ArrowRight'?1:2))%3];
- }
-});
-loadRoom();
-</script>
+<dialog id="zoom" aria-label="크게 보기"><div class="zoomhead"><strong></strong><button class="close">닫기 ✕</button></div>
+<div id="viewport"><img id="large" alt=""></div>
+<div class="modes"><div class="group" role="group" aria-label="확대할 모습"><button data-pic="before">원본</button><button data-pic="first">첫 시안</button><button data-pic="old">이전</button><button data-pic="new">수정</button></div>
+<div class="group" role="group" aria-label="배율"><button data-scale="1">1×</button><button data-scale="2">2×</button><button data-scale="3">3×</button><button data-scale="4">4×</button></div></div></dialog>
+<script src="houses.js?v=1"></script>
+<script src="village/viewer.js?v=3"></script>
 </body></html>
