@@ -3,7 +3,7 @@ const shelves=[
  ['숲·물가','낚시 · 통발과 연못','troutstill troutturn catturn easycarp rigswap rigoff rigbait firstday meetagain swapit pondgift pondstock snailjar shorebait iceline stones retry jetty fish','잉어 낚싯대 미끼'],
  ['광산·전투','채광 · 광맥과 제련','stonepath garnetpick onevein newstone goldlimit copperline hotpack mine','광산 곡괭이 정동석'],
  ['농장','축산 · 방목과 돌봄','cowtrail fencegate slowcow ranchdesk cowhome fullbarn haylast hayhand cowhand pasture','목장 동물 건초'],
- ['요리·공방','요리 · 부엌과 모닥불','forestmeal keepfish breakfastpick guestmeal homeplate thankyou takehome portions trout savegrill cook','식탁 조리'],
+ ['요리·공방','요리 · 부엌과 모닥불','quickpan silverpan panback carpplate forestmeal keepfish breakfastpick guestmeal homeplate thankyou takehome portions trout savegrill cook','식탁 조리'],
  ['이웃·마을','이웃 · 선물과 부탁','halfroot herrow sayagain birthlist pepperpick giftbox listen seen petals urchin inktrail neighbor fond','친구 호감도 주민 일기'],
  ['요리·공방','가공 · 꿀과 우유','takehoney plucked bluehoney berryjar coffeerun pressquote creamery dairy','양봉 벌통 치즈'],
  ['광산·전투','길드 · 분실물 찾기','guildfee guildwait guildspace guildmail','모험가 힐다 수색 우편 소포'],
