@@ -300,7 +300,7 @@ function draw(){
 }
 function click(key){
  let [cmd,v,extra]=key.split(':'),x=+v,j=+extra;
- if(cmd==='all'||cmd==='read'||cmd==='tab'){if(cmd==='tab')tab=x;all=cmd==='all';history.replaceState(null,'','#'+(all?'all':bookmarks[tab]));draw();window.scrollTo(0,0);return}
+ if(cmd==='all'||cmd==='read'||cmd==='tab'){if(cmd==='tab')tab=x;all=cmd==='all';window.history.replaceState(null,'','#'+(all?'all':bookmarks[tab]));draw();window.scrollTo(0,0);return}
  let history=hist[tab]??=[],s=now();
  if(cmd==='undo'){if(!history.length)return;[state[tab],msgs[tab]]=history.pop();draw();return}
  let backup=structuredClone(s),msg=msgs[tab],reply;
