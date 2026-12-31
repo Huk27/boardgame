@@ -17,7 +17,7 @@ const shelves=[
  ['요리·공방','대장간과 방앗간','smithbox smithlater smithbag millbatch millone millbox','가공 의뢰 도끼 도구 주문 강화'],
  ['이웃·마을','박물관과 마을 상점','twinrocks movefolio claimseeds doortap password captain','기증 보상 상인'],
  ['숲·물가','탐험과 길 안내','shoal lowboat rapids lantern crossing salad sashimi cheese','해변 동굴 모험'],
- ['농장','가방 · 솜씨와 차림','bagone shipone sellone partcrop partfish skills inventory looks','정리 보관 창고 장비'],
+ ['농장','가방 · 솜씨와 차림','woodrank woodrise panrank milkrank bagone shipone sellone partcrop partfish skills inventory looks','정리 보관 창고 장비'],
  ['이웃·마을','마을 놀이와 겨울','steady topple cork ashore pressday pressmiss strawtag starcast snowstep snowreturn snowball whistle','눈싸움 꿈 눈 치우기 돌탑']
 ];
 const sectionsIndex = [
