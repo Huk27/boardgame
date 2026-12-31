@@ -8,7 +8,7 @@ const shelves=[
  ['이웃·마을','이웃 · 선물과 부탁','halfroot herrow sayagain birthlist pepperpick giftbox listen seen petals urchin inktrail neighbor fond','친구 호감도 주민 일기'],
  ['요리·공방','가공 · 꿀과 우유','takehoney plucked bluehoney berryjar coffeerun pressquote creamery dairy','양봉 벌통 치즈'],
  ['광산·전투','길드 · 분실물 찾기','guildfee guildwait guildspace guildmail','모험가 힐다 수색 우편 소포'],
- ['이웃·마을','장사 · 토요 장터','ginobox oysters standmix twojars samejars markup repeatorder basketday treat','판매 상점 출하 가격'],
+ ['이웃·마을','장사 · 토요 장터','lastoyster twooysters ginobox oysters standmix twojars samejars markup repeatorder basketday treat','판매 상점 출하 가격'],
  ['농장','씨앗과 과수원','springpack savedseed latespring sapling clearstone onecherry pollen twins','농사 종자 나무'],
  ['숲·물가','채집과 벌목','onetree treepair tapkeep forestcut scenttrail bridge gather wood grove basket clue','숲 나비 바구니'],
  ['요리·공방','제작 · 건축과 배치','woodone porchstone buildpath movecoop woodgate boxwood offcut craft path','목공소 닭장 울타리'],
