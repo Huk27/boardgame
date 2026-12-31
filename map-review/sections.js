@@ -10,14 +10,14 @@ const shelves=[
  ['이웃·마을','장사 · 토요 장터','ginobox oysters standmix twojars samejars markup repeatorder basketday treat','판매 상점 출하 가격'],
  ['농장','씨앗과 과수원','springpack savedseed latespring sapling clearstone onecherry pollen twins','농사 종자 나무'],
  ['숲·물가','채집과 벌목','scenttrail bridge gather wood grove basket clue','숲 나비 바구니'],
- ['요리·공방','제작 · 건축과 배치','porchstone buildpath movecoop woodgate boxwood offcut craft path','목공소 닭장 울타리'],
+ ['요리·공방','제작 · 건축과 배치','woodone porchstone buildpath movecoop woodgate boxwood offcut craft path','목공소 닭장 울타리'],
  ['이웃·마을','연애와 가족','rainwalk raincrop tandem outing pause_date family meal','결혼 데이트 배우자'],
  ['광산·전투','전투 · 무기와 보스','fight starter corridor blade gavel knife furnace','화로왕 검 단검 둔기'],
  ['농장','반려동물 · 입양과 산책','petdesk takecat petwater puppy kitten','개 강아지 고양이 펫'],
  ['요리·공방','대장간과 방앗간','smithbox smithlater smithbag millbatch millone millbox','가공 의뢰 도끼 도구 주문 강화'],
  ['이웃·마을','박물관과 마을 상점','twinrocks movefolio claimseeds doortap password captain','기증 보상 상인'],
  ['숲·물가','탐험과 길 안내','shoal lowboat rapids lantern crossing salad sashimi cheese','해변 동굴 모험'],
- ['농장','가방 · 솜씨와 차림','partcrop partfish skills inventory looks','정리 보관 창고 장비'],
+ ['농장','가방 · 솜씨와 차림','bagone shipone sellone partcrop partfish skills inventory looks','정리 보관 창고 장비'],
  ['이웃·마을','마을 놀이와 겨울','steady topple cork ashore pressday pressmiss strawtag starcast snowstep snowreturn snowball whistle','눈싸움 꿈 눈 치우기 돌탑']
 ];
 const sectionsIndex = [
