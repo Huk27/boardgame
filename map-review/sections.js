@@ -1,7 +1,7 @@
 const shelves=[
  ['농장','농사 · 밭과 수확','matpick matnight guardrows guardcorn guardpair hanarow skipbeds lastdose lastseed summerbean seedharvest watering planting harvest','밭일'],
  ['숲·물가','낚시 · 통발과 연못','troutstill troutturn catturn easycarp rigswap rigoff rigbait firstday meetagain swapit pondgift pondstock snailjar shorebait iceline stones retry jetty fish','잉어 낚싯대 미끼'],
- ['광산·전투','채광 · 광맥과 제련','stonepath garnetpick onevein newstone goldlimit copperline hotpack mine','광산 곡괭이 정동석'],
+ ['광산·전투','채광 · 광맥과 제련','oregate ironpass goldpass stonepath garnetpick onevein newstone goldlimit copperline hotpack mine','광산 곡괭이 정동석'],
  ['농장','축산 · 방목과 돌봄','cowtrail fencegate slowcow ranchdesk cowhome fullbarn haylast hayhand cowhand pasture','목장 동물 건초'],
  ['요리·공방','요리 · 부엌과 모닥불','quickpan silverpan panback carpplate forestmeal keepfish breakfastpick guestmeal homeplate thankyou takehome portions trout savegrill cook','식탁 조리'],
  ['이웃·마을','이웃 · 선물과 부탁','halfroot herrow sayagain birthlist pepperpick giftbox listen seen petals urchin inktrail neighbor fond','친구 호감도 주민 일기'],
@@ -12,7 +12,7 @@ const shelves=[
  ['숲·물가','채집과 벌목','scenttrail bridge gather wood grove basket clue','숲 나비 바구니'],
  ['요리·공방','제작 · 건축과 배치','woodone porchstone buildpath movecoop woodgate boxwood offcut craft path','목공소 닭장 울타리'],
  ['이웃·마을','연애와 가족','rainwalk raincrop tandem outing pause_date family meal','결혼 데이트 배우자'],
- ['광산·전투','전투 · 무기와 보스','fight starter corridor blade gavel knife furnace','화로왕 검 단검 둔기'],
+ ['광산·전투','전투 · 무기와 보스','kingway fight starter corridor blade gavel knife furnace','화로왕 검 단검 둔기'],
  ['농장','반려동물 · 입양과 산책','petdesk takecat petwater puppy kitten','개 강아지 고양이 펫'],
  ['요리·공방','대장간과 방앗간','smithbox smithlater smithbag millbatch millone millbox','가공 의뢰 도끼 도구 주문 강화'],
  ['이웃·마을','박물관과 마을 상점','twinrocks movefolio claimseeds doortap password captain','기증 보상 상인'],
