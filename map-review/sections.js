@@ -4,7 +4,7 @@ const shelves=[
  ['광산·전투','채광 · 광맥과 제련','oregate ironpass goldpass stonepath garnetpick onevein newstone goldlimit copperline hotpack mine','광산 곡괭이 정동석'],
  ['농장','축산 · 방목과 돌봄','nightbarn barnsnack duskcoop cowtrail fencegate slowcow ranchdesk cowhome fullbarn haylast hayhand cowhand pasture','목장 동물 건초'],
  ['요리·공방','요리 · 부엌과 모닥불','tabledate tablemore quickpan silverpan panback carpplate forestmeal keepfish breakfastpick guestmeal homeplate thankyou takehome portions trout savegrill cook','식탁 조리'],
- ['이웃·마을','협동 · 첫 주','joinfarm firstletter ticketpair carryhome twobeds seedgift oneelder toolpair earlybread splittasks riverlater','친구 방 참가 멀티플레이 역 편지 대화 침대 표 노라 현관 문설주 우편함 이삿짐 궤짝 선배 도구 선물 씨앗 비 새벽 빵집 켄트 빈센트 대나무 낚싯대 강둑 물주기'],
+ ['이웃·마을','협동 · 첫 주','joinfarm firstletter ticketpair carryhome twobeds seedgift oneelder toolpair earlybread splittasks riverlater firstroots firstbin farmnote','친구 방 참가 멀티플레이 역 편지 대화 침대 표 노라 현관 문설주 우편함 이삿짐 궤짝 선배 도구 선물 씨앗 비 새벽 빵집 켄트 빈센트 대나무 낚싯대 강둑 물주기 수확 파스닙 출하 멍석 우편함 하나 쪽지'],
  ['이웃·마을','역 앞 · 노라와 테오','postday postrain postfair','편지 우편 배달 장날 비 오는 날 역장 주민 일상'],
  ['이웃·마을','이웃 · 선물과 부탁','halfroot herrow sayagain birthlist pepperpick giftbox listen seen petals urchin inktrail neighbor fond','친구 호감도 주민 일기'],
  ['요리·공방','가공 · 꿀과 우유','milkpair eggline takehoney plucked bluehoney berryjar coffeerun pressquote creamery dairy','양봉 벌통 치즈 마요네즈 달걀 하나 남기기'],
